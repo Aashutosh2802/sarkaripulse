@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en" class="light scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SarkariPulse — Latest Government Jobs, PYQs, Quiz & Student Tools</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Eye-soothing student-friendly surface tokens */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f6f8fc;
+    }
+    .dark body,
+    html.dark body {
+      background-color: #0b1120;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Smooth Infinite Ticker */
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 36s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    /* Scholar Navy Hero Gradient Mesh */
+    .hero-mesh {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(at 15% 20%, rgba(55, 48, 163, 0.55) 0px, transparent 52%),
+        radial-gradient(at 85% 15%, rgba(14, 165, 233, 0.30) 0px, transparent 48%),
+        radial-gradient(at 75% 85%, rgba(16, 185, 129, 0.22) 0px, transparent 50%),
+        radial-gradient(at 20% 80%, rgba(245, 158, 11, 0.18) 0px, transparent 45%);
+    }
+
+    /* Custom Scrollbar */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+
+    /* Subtle Card Lift */
+    .card-lift {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Hide Google Translate default top banner & toolbar */
+    .goog-te-banner-frame.skiptranslate,
+    iframe.goog-te-banner-frame,
+    .goog-te-gadget-icon,
+    #goog-gt-tt,
+    .goog-tooltip,
+    .goog-tooltip:hover {
+      display: none !important;
+    }
+    body {
+      top: 0px !important;
+      position: static !important;
+    }
+    .goog-text-highlight {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+    #google_translate_element {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-600 selection:text-white">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-[#0b1120]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 flex items-center justify-between gap-3">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group flex-shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-700 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-700/25 group-hover:scale-105 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
+              Sarkari<span class="text-indigo-700 dark:text-indigo-400">Pulse</span>
+            </span>
+            <p class="text-[10px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">Govt Jobs &amp; PYQ Hub</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+          <a href="#dashboard" data-i18n="nav_jobs" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-indigo-700 dark:hover:text-indigo-400 transition">Jobs</a>
+          <a href="#previous-papers" class="px-3 py-2 rounded-xl text-sm font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition">
+            <span data-i18n="nav_pyq">PYQ</span>
+          </a>
+          <a href="#exam-calendar" data-i18n="nav_calendar" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-indigo-700 dark:hover:text-indigo-400 transition">Calendar</a>
+          <a href="#quiz" class="px-3 py-2 rounded-xl text-sm font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition">
+            <span data-i18n="nav_quiz">Quiz</span>
+          </a>
+          <a href="#tools" class="px-3 py-2 rounded-xl text-sm font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition">
+            <span data-i18n="nav_tools">Tools</span>
+          </a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Language Selector -->
+          <div class="relative hidden sm:block">
+            <button id="langMenuBtn" type="button" onclick="toggleLangMenu(event)" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-xs font-semibold text-slate-700 dark:text-slate-200 transition" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+              <span class="text-sm leading-none">🌐</span>
+              <span id="currentLangLabel">English</span>
+              <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="langDropdown" class="hidden absolute right-0 mt-2 w-48 max-h-80 overflow-y-auto custom-scroll rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-1.5 z-50">
+              <div id="langOptionsList" class="space-y-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Saved Drawer Button -->
+          <button id="openSavedBtn" type="button" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-sm font-semibold text-slate-700 dark:text-slate-200 transition" aria-label="Open saved bookmarks">
+            <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M5 3a2 2 0 0 0-2 2v16l9-4.5L21 21V5a2 2 0 0 0-2-2H5z" />
+            </svg>
+            <span class="hidden sm:inline" data-i18n="nav_saved">Saved</span>
+            <span id="savedBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-indigo-700 text-white">0</span>
+          </button>
+
+          <!-- Dark/Light Theme Toggle -->
+          <button id="themeToggleBtn" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 transition" aria-label="Toggle dark mode" title="Toggle Dark/Light Mode">
+            <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden text-indigo-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 transition" aria-label="Toggle menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200/80 dark:border-slate-800/80">
+        <div class="grid grid-cols-2 gap-2">
+          <a href="#dashboard" data-i18n="nav_jobs" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-900">Jobs</a>
+          <a href="#previous-papers" data-i18n="nav_pyq_full" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60">Previous Papers</a>
+          <a href="#exam-calendar" data-i18n="nav_calendar" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60">Calendar</a>
+          <a href="#quiz" data-i18n="nav_quiz" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60">Quiz</a>
+          <a href="#tools" data-i18n="nav_tools_hub" class="mobile-nav-link col-span-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 text-center">Student Tools Hub</a>
+          <div class="col-span-2 pt-2 border-t border-slate-200/80 dark:border-slate-800/80">
+            <label for="mobileLangSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 px-1">🌐 Language / भाषा चुनें</label>
+            <select id="mobileLangSelect" onchange="selectLanguage(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hidden Google Translate Container -->
+  <div id="google_translate_element" aria-hidden="true"></div>
+
+  <!-- ==================== BREAKING NEWS TICKER ==================== -->
+  <div class="bg-[#0b1120] dark:bg-indigo-950 text-white border-b border-slate-800 dark:border-indigo-900/60">
+    <div class="max-w-7xl mx-auto flex items-center overflow-hidden">
+      <div class="flex-shrink-0 z-10 flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-[11px] uppercase tracking-wider px-3.5 py-2 shadow-md">
+        <span class="w-2 h-2 rounded-full bg-slate-950 animate-ping"></span>
+        Live
+      </div>
+      <div class="ticker-wrap overflow-hidden flex-1 py-2 px-3">
+        <div id="tickerTrack" class="ticker-track items-center gap-8 text-xs sm:text-sm font-medium"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="hero-mesh text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-16 sm:pb-16 relative z-10">
+      <!-- Live Stats Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-emerald-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 12,450+ Active Vacancies
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-amber-300">
+          150+ PYQ Papers
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-sky-300">
+          Daily Verified Updates
+        </span>
+      </div>
+
+      <!-- Headline -->
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 data-i18n="hero_title" class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Find Your Next <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-sky-300 to-emerald-300">Government Job</span> Without the Clutter
+        </h1>
+        <p data-i18n="hero_subtitle" class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
+          Fast, clean, and reliable notifications for SSC, Banking, Railways, UPSC, Defence &amp; State exams — plus free Previous Year Papers, Daily GK Quiz &amp; Student Tools.
+        </p>
+      </div>
+
+      <!-- Unified Search & Dropdowns -->
+      <div class="mt-8 max-w-4xl mx-auto bg-white/10 backdrop-blur-xl p-2.5 sm:p-3 rounded-2xl border border-white/20 shadow-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+          <div class="md:col-span-6 relative">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path stroke-linecap="round" d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="globalSearchInput"
+              type="text"
+              data-i18n-placeholder="search_placeholder"
+              placeholder="Search exam, post, or board (e.g. SSC CGL, RRB)..."
+              class="w-full pl-11 pr-4 py-3 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+          <div class="md:col-span-3">
+            <select id="qualFilter" class="w-full px-3.5 py-3 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="all" data-i18n="filter_all_qual">All Qualifications</option>
+              <option value="10th Pass">10th Pass</option>
+              <option value="12th Pass">12th Pass</option>
+              <option value="Graduate">Graduate</option>
+              <option value="Post Graduate">Post Graduate</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select id="stateFilter" class="w-full px-3.5 py-3 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="all" data-i18n="filter_all_state">All India / States</option>
+              <option value="All India">All India</option>
+              <option value="Bihar">Bihar</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Rajasthan">Rajasthan</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popular Search Chips -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+        <span data-i18n="popular_label" class="text-slate-300 font-medium">Popular:</span>
+        <button type="button" data-chip="SSC CGL" class="search-chip px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium transition">SSC CGL</button>
+        <button type="button" data-chip="RRB NTPC" class="search-chip px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium transition">RRB NTPC</button>
+        <button type="button" data-chip="IBPS PO" class="search-chip px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium transition">IBPS PO</button>
+        <button type="button" data-chip="UPSC" class="search-chip px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium transition">UPSC</button>
+        <button type="button" data-chip="Bihar Police" class="search-chip px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium transition">Bihar Police</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-12">
+
+    <!-- 1. Quick-Access 8-Card Sector Grid -->
+    <section aria-label="Browse by Sector">
+      <div class="flex items-center justify-between mb-4">
+        <h2 data-i18n="sector_heading" class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Browse by Sector</h2>
+        <button id="clearSectorBtn" type="button" data-i18n="clear_filter" class="hidden text-xs font-semibold text-indigo-700 dark:text-indigo-400 hover:underline">Clear filter</button>
+      </div>
+      <div id="sectorGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3"></div>
+    </section>
+
+    <!-- 2. Live Recruitment Board -->
+    <section id="dashboard" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+        <div>
+          <h2 data-i18n="board_heading" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Live Recruitment Board</h2>
+          <p id="boardSummary" class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Showing all verified notifications</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Board / List View Toggle -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-800">
+            <button id="viewBentoBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span data-i18n="view_board">Board View</span>
+            </button>
+            <button id="viewListBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              <span data-i18n="view_list">List View</span>
+            </button>
+          </div>
+          <button id="resetAllBtn" type="button" data-i18n="reset_filters" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick-Action Pill Strip -->
+      <div class="mb-5 flex items-center gap-2 overflow-x-auto pb-1 custom-scroll" role="tablist" aria-label="Notification Categories">
+        <button type="button" data-quick-tab="all" onclick="selectQuickTab('all')" class="quick-tab-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-indigo-700 text-white shadow-sm transition">All Updates</button>
+        <button type="button" data-quick-tab="job" onclick="selectQuickTab('job')" class="quick-tab-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition">💼 Latest Jobs</button>
+        <button type="button" data-quick-tab="admit" onclick="selectQuickTab('admit')" class="quick-tab-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition">🪪 Admit Cards</button>
+        <button type="button" data-quick-tab="result" onclick="selectQuickTab('result')" class="quick-tab-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition">🏆 Results</button>
+        <button type="button" data-quick-tab="answer" onclick="selectQuickTab('answer')" class="quick-tab-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition">🔑 Answer Keys</button>
+        <button type="button" data-quick-tab="syllabus" onclick="selectQuickTab('syllabus')" class="quick-tab-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition">📘 Official Syllabus</button>
+        <button type="button" data-quick-tab="admission" onclick="selectQuickTab('admission')" class="quick-tab-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition">🎓 Admissions</button>
+      </div>
+
+      <!-- 3-Column Bento Dashboard -->
+      <div id="bentoView" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-indigo-50/90 to-transparent dark:from-indigo-950/40 flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-700"></span>
+              <span data-i18n="col_jobs">Latest Jobs</span>
+            </h3>
+            <span id="countJob" class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">0</span>
+          </div>
+          <div id="colJobs" class="p-4 space-y-3 flex-1"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-emerald-50/90 to-transparent dark:from-emerald-950/40 flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <span data-i18n="col_admit">Admit Cards</span>
+            </h3>
+            <span id="countAdmit" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">0</span>
+          </div>
+          <div id="colAdmit" class="p-4 space-y-3 flex-1"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-amber-50/90 to-transparent dark:from-amber-950/40 flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span data-i18n="col_results">Results</span>
+            </h3>
+            <span id="countResult" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">0</span>
+          </div>
+          <div id="colResult" class="p-4 space-y-3 flex-1"></div>
+        </div>
+      </div>
+
+      <!-- Unified List/Table View -->
+      <div id="listView" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-2 bg-slate-50/70 dark:bg-slate-900/50">
+          <button type="button" data-list-type="all" class="list-type-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-700 text-white transition">All</button>
+          <button type="button" data-list-type="job" class="list-type-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">Latest Jobs</button>
+          <button type="button" data-list-type="admit" class="list-type-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">Admit Cards</button>
+          <button type="button" data-list-type="result" class="list-type-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">Results</button>
+          <button type="button" data-list-type="answer" class="list-type-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">Answer Keys</button>
+          <button type="button" data-list-type="syllabus" class="list-type-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">Syllabus</button>
+          <button type="button" data-list-type="admission" class="list-type-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">Admissions</button>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <th class="px-5 py-3">Notification Title</th>
+                <th class="px-4 py-3">Type</th>
+                <th class="px-4 py-3">Qualification</th>
+                <th class="px-4 py-3">Last Date / Status</th>
+                <th class="px-5 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="listTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="boardEmptyState" class="hidden mt-6 p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+        <p class="font-display font-bold text-lg text-slate-900 dark:text-white">No matching notifications found</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try clearing your search keyword or changing the qualification/state filter.</p>
+        <button type="button" onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold transition shadow-md shadow-indigo-700/20">Reset All Filters</button>
+      </div>
+    </section>
+
+    <!-- 3. Upcoming Exam Calendar 2026–2027 -->
+    <section id="exam-calendar" class="scroll-mt-24">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 sm:px-8 py-5 border-b border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-sky-50/80 via-white to-indigo-50/50 dark:from-sky-950/25 dark:via-slate-900 dark:to-indigo-950/25">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-[10px] font-bold uppercase tracking-wider mb-1.5">Official Schedule</span>
+            <h2 data-i18n="calendar_heading" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Upcoming Exam Calendar 2026–2027</h2>
+          </div>
+          <div id="calendarFilterPills" class="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scroll"></div>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+                <th class="px-6 py-3">Exam Name</th>
+                <th class="px-4 py-3">Sector</th>
+                <th class="px-4 py-3">Exam Date</th>
+                <th class="px-4 py-3">Stage</th>
+                <th class="px-6 py-3 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody id="examCalendarBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Previous Year Question Papers (PYQ) Section -->
+    <section id="previous-papers" class="scroll-mt-24">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-br from-[#0b1120] via-indigo-950 to-[#0b1120] px-6 sm:px-8 py-8 text-white relative overflow-hidden">
+          <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-3">
+                Free Printable Downloads • Official Pattern
+              </span>
+              <h2 data-i18n="pyq_heading" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">Previous Year Question Papers (PYQs)</h2>
+              <p data-i18n="pyq_subtitle" class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+                Practice with real exam papers, preview exam patterns &amp; sample solutions, and download clean printable question papers in one click.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+              <div class="relative flex-1 sm:w-64">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path stroke-linecap="round" d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input id="pyqSearchInput" type="text" placeholder="Search CGL, NTPC, UPSC..." class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 backdrop-blur-sm" />
+              </div>
+              <select id="pyqYearFilter" class="px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400 backdrop-blur-sm">
+                <option value="all" class="text-slate-900">All Years</option>
+                <option value="2026" class="text-slate-900">2026</option>
+                <option value="2025" class="text-slate-900">2025</option>
+                <option value="2024" class="text-slate-900">2024</option>
+                <option value="2023" class="text-slate-900">2023</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="pyqTabs" class="relative z-10 mt-6 flex items-center gap-2 overflow-x-auto pb-1 custom-scroll"></div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-5">
+            <p id="pyqCountSummary" class="text-sm font-medium text-slate-500 dark:text-slate-400"></p>
+            <span class="text-xs font-medium text-slate-400 hidden sm:inline">Tip: Bookmark papers to review later</span>
+          </div>
+          <div id="pyqGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+          <div id="pyqEmptyState" class="hidden py-14 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+            <p class="font-display font-bold text-slate-900 dark:text-white">No question papers match your filter</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Try selecting "All" categories or clearing the search box.</p>
+            <button type="button" onclick="resetPyqFilters()" class="mt-4 px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">Show All Papers</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Daily Sarkari Quiz & GK Practice -->
+    <section id="quiz" class="scroll-mt-24">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 sm:px-8 py-6 bg-gradient-to-r from-amber-50/90 via-white to-indigo-50/60 dark:from-amber-950/25 dark:via-slate-900 dark:to-indigo-950/25 border-b border-slate-200/80 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-2">Daily Practice • Instant Explanations</span>
+            <h2 data-i18n="quiz_heading" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Daily Sarkari Quiz &amp; GK Practice</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Boost your accuracy for SSC, Railways, Banking &amp; State exams with 5 quick MCQs.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="px-4 py-2 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center gap-2">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Live Score:</span>
+              <span id="quizScoreText" class="font-display text-base font-extrabold text-indigo-700 dark:text-indigo-400">0 / 5</span>
+            </div>
+            <button type="button" onclick="shuffleAndStartQuiz()" class="px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-700/20 transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              Retake / Shuffle
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div id="quizCategoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 custom-scroll"></div>
+          <div id="quizQuestionsContainer" class="space-y-4"></div>
+          <div id="quizSummaryBanner" class="hidden p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p id="quizSummaryTitle" class="font-display font-extrabold text-base text-emerald-900 dark:text-emerald-200"></p>
+              <p id="quizSummaryDesc" class="text-xs sm:text-sm text-emerald-800/90 dark:text-emerald-300/90 mt-0.5"></p>
+            </div>
+            <button type="button" onclick="shuffleAndStartQuiz()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition flex-shrink-0">Try Another Set</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Student Tools Hub -->
+    <section id="tools" class="scroll-mt-24">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 sm:px-8 pt-7 pb-5 border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-br from-emerald-50/70 via-white to-indigo-50/50 dark:from-emerald-950/25 dark:via-slate-900 dark:to-indigo-950/25">
+          <div class="mb-5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-2">
+              100% Free • Runs in Browser
+            </span>
+            <h2 data-i18n="tools_heading" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Student Tools Hub</h2>
+            <p data-i18n="tools_subtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Essential utilities for SSC, RRB, UPSC, Banking &amp; State exam applications.</p>
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto pb-1 custom-scroll" role="tablist" aria-label="Student Tools">
+            <button type="button" data-tool-tab="age" onclick="switchToolTab('age')" data-i18n="tool_age" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-sm transition">Age Limit Calculator</button>
+            <button type="button" data-tool-tab="resizer" onclick="switchToolTab('resizer')" data-i18n="tool_resizer" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">Photo &amp; Sign Resizer</button>
+            <button type="button" data-tool-tab="cgpa" onclick="switchToolTab('cgpa')" data-i18n="tool_cgpa" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">Percentage &amp; CGPA</button>
+            <button type="button" data-tool-tab="typing" onclick="switchToolTab('typing')" data-i18n="tool_typing" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">Typing Speed Test</button>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <!-- Age Limit Calculator -->
+          <div id="tool-age" class="tool-panel grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="ageDob" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Date of Birth</label>
+                  <input id="ageDob" type="date" value="2001-05-15" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="ageCutoff" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Cut-off Date</label>
+                  <input id="ageCutoff" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="ageMin" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Min Age (Yrs)</label>
+                  <input id="ageMin" type="number" min="10" max="60" value="18" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="ageMax" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Max Age (Yrs)</label>
+                  <input id="ageMax" type="number" min="15" max="70" value="27" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="ageCategory" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Category Relaxation</label>
+                  <select id="ageCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="0">General / EWS (+0 yrs)</option>
+                    <option value="3">OBC (+3 yrs)</option>
+                    <option value="5">SC / ST (+5 yrs)</option>
+                    <option value="10">PwBD (+10 yrs)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" onclick="calculateAgeEligibility()" class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold shadow-md shadow-indigo-700/20 transition">Calculate Eligibility</button>
+            </div>
+            <div class="lg:col-span-5 p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-center">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Your Exact Age on Cut-off</p>
+              <p id="ageResultText" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">—</p>
+              <div class="mt-4">
+                <span id="ageStatusBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Enter details</span>
+              </div>
+              <p id="ageReasonText" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Photo & Signature Resizer -->
+          <div id="tool-resizer" class="tool-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 space-y-4">
+              <div>
+                <label for="resizerFile" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Upload Photo or Signature (JPG / PNG)</label>
+                <input id="resizerFile" type="file" accept="image/*" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-dashed border-slate-300 dark:border-slate-600 text-xs sm:text-sm text-slate-700 dark:text-slate-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-700 file:text-white file:text-xs file:font-bold hover:file:bg-indigo-800" />
+              </div>
+              <div>
+                <label for="resizerPreset" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Exam Preset</label>
+                <select id="resizerPreset" onchange="applyResizerPreset()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="200,230,50">SSC Photo (200×230 px • max 50 KB)</option>
+                  <option value="140,60,20">SSC Signature (140×60 px • max 20 KB)</option>
+                  <option value="350,350,300">UPSC Photo (350×350 px • max 300 KB)</option>
+                  <option value="200,230,50">IBPS Photo (200×230 px • max 50 KB)</option>
+                  <option value="custom">Custom Dimensions &amp; Size</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <div>
+                  <label for="resizerW" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Width (px)</label>
+                  <input id="resizerW" type="number" min="40" max="2000" value="200" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm" />
+                </div>
+                <div>
+                  <label for="resizerH" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Height (px)</label>
+                  <input id="resizerH" type="number" min="30" max="2000" value="230" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm" />
+                </div>
+                <div>
+                  <label for="resizerMaxKb" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Max KB</label>
+                  <input id="resizerMaxKb" type="number" min="5" max="1024" value="50" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm" />
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" onclick="processResizedImage()" class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold transition">Resize &amp; Compress</button>
+                <button type="button" id="resizerDownloadBtn" onclick="downloadResizedImage()" disabled class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold transition">Download JPG</button>
+              </div>
+            </div>
+            <div class="lg:col-span-6 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex flex-col items-center justify-center gap-4 min-h-[220px]">
+              <div class="flex flex-wrap items-center justify-center gap-6">
+                <div class="text-center">
+                  <p class="text-[11px] font-bold uppercase text-slate-400 mb-1.5">Original</p>
+                  <div class="w-28 h-28 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden">
+                    <img id="resizerOrigPreview" class="max-w-full max-h-full object-contain hidden" alt="Original preview" />
+                    <span id="resizerOrigEmpty" class="text-[11px] text-slate-400 px-2">No file</span>
+                  </div>
+                  <p id="resizerOrigSize" class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-1">—</p>
+                </div>
+                <div class="text-center">
+                  <p class="text-[11px] font-bold uppercase text-slate-400 mb-1.5">Resized JPG</p>
+                  <div class="w-28 h-28 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 flex items-center justify-center overflow-hidden">
+                    <img id="resizerOutPreview" class="max-w-full max-h-full object-contain hidden" alt="Resized preview" />
+                    <span id="resizerOutEmpty" class="text-[11px] text-slate-400 px-2">Waiting</span>
+                  </div>
+                  <p id="resizerOutSize" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1">—</p>
+                </div>
+              </div>
+              <p id="resizerMeta" class="text-xs text-slate-500 dark:text-slate-400 text-center">All processing happens privately inside your browser.</p>
+            </div>
+          </div>
+
+          <!-- Percentage & CGPA Calculator -->
+          <div id="tool-cgpa" class="tool-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 border border-slate-300/60 dark:border-slate-700">
+                <button type="button" id="cgpaModeMarks" onclick="setCgpaMode('marks')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition">Marks to %</button>
+                <button type="button" id="cgpaModeCgpa" onclick="setCgpaMode('cgpa')" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition">CGPA to % (×9.5)</button>
+              </div>
+              <div id="cgpaMarksInputs" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="marksObtained" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Marks Obtained</label>
+                  <input id="marksObtained" type="number" min="0" step="0.01" value="425" oninput="calculateScore()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="marksTotal" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Total Marks</label>
+                  <input id="marksTotal" type="number" min="1" step="0.01" value="500" oninput="calculateScore()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+              </div>
+              <div id="cgpaValueInput" class="hidden">
+                <label for="cgpaScore" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Enter CGPA (10-point scale)</label>
+                <input id="cgpaScore" type="number" min="0" max="10" step="0.01" value="8.4" oninput="calculateScore()" class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+            <div class="lg:col-span-5 p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Calculated Result</p>
+                <p id="cgpaResultValue" class="font-display text-4xl font-extrabold text-indigo-700 dark:text-indigo-400 mt-1">85.00%</p>
+                <p id="cgpaResultSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">First Division with Distinction</p>
+              </div>
+              <button type="button" onclick="copyCgpaResult()" class="w-fit inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                Copy Result
+              </button>
+            </div>
+          </div>
+
+          <!-- Typing Speed Test -->
+          <div id="tool-typing" class="tool-panel hidden space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-900/60 text-center">
+                <p class="text-[10px] font-bold uppercase text-indigo-700 dark:text-indigo-300">Time Left</p>
+                <p id="typingTimer" class="font-display text-xl font-extrabold text-slate-900 dark:text-white">60s</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-center">
+                <p class="text-[10px] font-bold uppercase text-slate-400">WPM</p>
+                <p id="typingWpm" class="font-display text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-center">
+                <p class="text-[10px] font-bold uppercase text-slate-400">CPM</p>
+                <p id="typingCpm" class="font-display text-xl font-extrabold text-slate-900 dark:text-white">0</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-center">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Accuracy</p>
+                <p id="typingAccuracy" class="font-display text-xl font-extrabold text-indigo-700 dark:text-indigo-400">100%</p>
+              </div>
+              <div class="col-span-2 sm:col-span-1 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-center">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Mistakes</p>
+                <p id="typingMistakes" class="font-display text-xl font-extrabold text-rose-600 dark:text-rose-400">0</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 text-sm leading-relaxed text-slate-700 dark:text-slate-200 select-none" id="typingPassage"></div>
+            <textarea id="typingInput" rows="4" disabled placeholder="Click 'Start Test' and start typing the passage above..." class="w-full p-4 rounded-2xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none disabled:opacity-60"></textarea>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="typingStartBtn" onclick="startTypingTest()" class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold shadow-md shadow-indigo-700/20 transition">Start Test</button>
+              <button type="button" onclick="resetTypingTest()" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-semibold border border-slate-200 dark:border-slate-700 transition">Reset</button>
+              <span id="typingStatusMsg" class="text-xs font-semibold text-slate-500 dark:text-slate-400">SSC CHSL / CGL target: 35 WPM in English</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Exam Alert Subscription Strip -->
+    <section aria-label="Exam Alert Subscription" class="bg-gradient-to-r from-indigo-800 via-indigo-700 to-blue-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-indigo-900/15">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-xl">
+          <h2 data-i18n="alert_heading" class="font-display text-xl sm:text-2xl font-extrabold tracking-tight">Never Miss a Govt Job Last Date</h2>
+          <p data-i18n="alert_subtitle" class="text-xs sm:text-sm text-indigo-100 mt-1">Get instant alerts for new notifications, admit cards, results, and PYQ uploads straight to your inbox.</p>
+        </div>
+        <form id="alertSubForm" class="w-full lg:w-auto flex flex-col sm:flex-row gap-2.5" novalidate>
+          <input id="alertEmailInput" type="email" required placeholder="Enter your email address" class="w-full sm:w-72 px-4 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-300" />
+          <button type="submit" data-i18n="alert_btn" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold transition flex-shrink-0">Subscribe Free</button>
+        </form>
+      </div>
+      <p id="alertSubMsg" class="hidden mt-3 text-xs font-semibold text-emerald-200"></p>
+    </section>
+  </main>
+
+  <!-- ==================== ADSENSE-READY FOOTER ==================== -->
+  <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b1120]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-base text-slate-900 dark:text-white">Sarkari<span class="text-indigo-700 dark:text-indigo-400">Pulse</span></span>
+            <span class="text-slate-300 dark:text-slate-700">•</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Independent Govt Jobs &amp; PYQ Portal</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md leading-relaxed">
+            Helping Indian aspirants stay updated with verified recruitment notifications, admit cards, results, and previous year question papers.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <a href="#dashboard" class="hover:text-indigo-700 dark:hover:text-indigo-400 transition">Latest Jobs</a>
+          <a href="#previous-papers" class="hover:text-indigo-700 dark:hover:text-indigo-400 transition">Previous Papers</a>
+          <span class="text-slate-400 font-medium">© 2026 SarkariPulse</span>
+        </div>
+      </div>
+
+      <div class="pt-5 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Important &amp; Legal</span>
+        <nav aria-label="Legal and Information Pages" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <button type="button" onclick="openLegalModal('about')" data-i18n="foot_about" class="hover:text-indigo-700 dark:hover:text-indigo-400 transition">About Us</button>
+          <button type="button" onclick="openLegalModal('contact')" data-i18n="foot_contact" class="hover:text-indigo-700 dark:hover:text-indigo-400 transition">Contact Us</button>
+          <button type="button" onclick="openLegalModal('privacy')" data-i18n="foot_privacy" class="hover:text-indigo-700 dark:hover:text-indigo-400 transition">Privacy Policy</button>
+          <button type="button" onclick="openLegalModal('terms')" data-i18n="foot_terms" class="hover:text-indigo-700 dark:hover:text-indigo-400 transition">Terms &amp; Conditions</button>
+          <button type="button" onclick="openLegalModal('disclaimer')" data-i18n="foot_disclaimer" class="text-amber-700 dark:text-amber-400 hover:underline font-bold transition">Government Disclaimer</button>
+        </nav>
+      </div>
+    </div>
+    <div class="bg-slate-100/90 dark:bg-slate-900/90 border-t border-slate-200/80 dark:border-slate-800/80 py-2.5 px-4 text-center">
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 max-w-5xl mx-auto leading-relaxed">
+        <strong class="text-slate-700 dark:text-slate-200">Disclaimer:</strong> SarkariPulse is NOT affiliated with the Government of India or any State Government. Always verify details from official notifications before applying.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== JOB DETAILS MODAL ==================== -->
+  <div id="jobModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div id="jobModalBackdrop" class="absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-6">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+        <div class="px-6 py-5 bg-gradient-to-r from-indigo-800 to-blue-700 text-white flex items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="jmType" class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-white/20"></span>
+              <span id="jmSector" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15"></span>
+            </div>
+            <h3 id="jmTitle" class="font-display text-lg sm:text-xl font-extrabold leading-snug"></h3>
+            <p id="jmOrg" class="text-xs sm:text-sm text-indigo-100 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="closeJobModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition flex-shrink-0" aria-label="Close modal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="p-6 overflow-y-auto custom-scroll space-y-5 text-sm">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <p class="text-[10px] font-bold uppercase text-slate-400">Vacancies</p>
+              <p id="jmVacancies" class="font-bold text-slate-900 dark:text-white mt-0.5"></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <p class="text-[10px] font-bold uppercase text-slate-400">Last Date</p>
+              <p id="jmLastDate" class="font-bold text-rose-600 dark:text-rose-400 mt-0.5"></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <p class="text-[10px] font-bold uppercase text-slate-400">Qualification</p>
+              <p id="jmQual" class="font-bold text-slate-900 dark:text-white mt-0.5"></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <p class="text-[10px] font-bold uppercase text-slate-400">Location</p>
+              <p id="jmState" class="font-bold text-slate-900 dark:text-white mt-0.5"></p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+              <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Application Fee</h4>
+              <p id="jmFee" class="text-slate-800 dark:text-slate-200 font-medium text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+            <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+              <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Age Limit</h4>
+              <p id="jmAge" class="text-slate-800 dark:text-slate-200 font-medium text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Eligibility &amp; Selection Process</h4>
+            <p id="jmEligibility" class="text-slate-700 dark:text-slate-300 leading-relaxed text-xs sm:text-sm mb-3"></p>
+            <div id="jmSelection" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="jmBookmarkBtn" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3a2 2 0 0 0-2 2v16l9-4.5L21 21V5a2 2 0 0 0-2-2H5z"/></svg>
+              <span id="jmBookmarkText">Save</span>
+            </button>
+            <button id="jmAppliedBtn" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span id="jmAppliedText">Mark as Applied</span>
+            </button>
+            <button id="jmShareWaBtn" type="button" class="px-3 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold transition">WhatsApp</button>
+            <button id="jmCopyLinkBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold transition">Copy Link</button>
+          </div>
+          <button id="jmApplyBtn" type="button" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold shadow-md shadow-indigo-700/25 transition">
+            Apply / Official Portal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PYQ PREVIEW MODAL ==================== -->
+  <div id="pyqModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div id="pyqModalBackdrop" class="absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-6">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[90vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+        <div class="px-6 py-5 bg-gradient-to-r from-[#0b1120] to-indigo-900 text-white flex items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="pmCat" class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-white/15"></span>
+              <span id="pmYear" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950"></span>
+              <span id="pmSize" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/10"></span>
+            </div>
+            <h3 id="pmTitle" class="font-display text-lg sm:text-xl font-extrabold leading-snug"></h3>
+            <p id="pmShift" class="text-xs sm:text-sm text-indigo-200 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="closePyqModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition flex-shrink-0" aria-label="Close modal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="p-6 overflow-y-auto custom-scroll space-y-5 text-sm">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <p class="text-[10px] font-bold uppercase text-slate-400">Questions</p>
+              <p id="pmQuestions" class="font-bold text-slate-900 dark:text-white mt-0.5"></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <p class="text-[10px] font-bold uppercase text-slate-400">Total Marks</p>
+              <p id="pmMarks" class="font-bold text-slate-900 dark:text-white mt-0.5"></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <p class="text-[10px] font-bold uppercase text-slate-400">Duration</p>
+              <p id="pmDuration" class="font-bold text-slate-900 dark:text-white mt-0.5"></p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/60 dark:border-indigo-900/60">
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-1.5">Exam Pattern &amp; Marking Scheme</h4>
+            <p id="pmPattern" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-3">Sample Questions from this Paper</h4>
+            <div id="pmSamples" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="pmBookmarkBtn" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3a2 2 0 0 0-2 2v16l9-4.5L21 21V5a2 2 0 0 0-2-2H5z"/></svg>
+              <span id="pmBookmarkText">Save Paper</span>
+            </button>
+            <button id="pmShareWaBtn" type="button" class="px-3 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold transition">WhatsApp</button>
+            <button id="pmCopyLinkBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold transition">Copy Link</button>
+          </div>
+          <button id="pmDownloadBtn" type="button" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md shadow-emerald-600/20 transition">
+            Download Printable Paper
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TABBED SAVED & APPLIED DRAWER ==================== -->
+  <div id="savedDrawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Saved Bookmarks and Tracker">
+    <div id="savedDrawerBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white dark:bg-slate-900 shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col">
+      <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Saved &amp; Applied Tracker</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Stored privately in your browser</p>
+        </div>
+        <button type="button" onclick="closeSavedDrawer()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" aria-label="Close saved drawer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex gap-1.5 bg-slate-50/70 dark:bg-slate-900/50">
+        <button type="button" id="drawerTabJobs" onclick="switchDrawerTab('jobs')" class="flex-1 py-2 rounded-xl text-[11px] font-bold bg-indigo-700 text-white transition">Saved Jobs</button>
+        <button type="button" id="drawerTabPyqs" onclick="switchDrawerTab('pyqs')" class="flex-1 py-2 rounded-xl text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">Saved PYQs</button>
+        <button type="button" id="drawerTabApplied" onclick="switchDrawerTab('applied')" class="flex-1 py-2 rounded-xl text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">My Applied</button>
+      </div>
+      <div id="savedDrawerBody" class="p-5 flex-1 overflow-y-auto custom-scroll space-y-3"></div>
+    </aside>
+  </div>
+
+  <!-- ==================== LEGAL / INFO MODAL ==================== -->
+  <div id="legalModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="lmTitle">
+    <div id="legalModalBackdrop" class="absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-6">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[88vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+        <div class="px-6 py-5 bg-gradient-to-r from-[#0b1120] via-indigo-950 to-[#0b1120] text-white flex items-start justify-between gap-4">
+          <div>
+            <span id="lmBadge" class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-amber-300 mb-2"></span>
+            <h3 id="lmTitle" class="font-display text-lg sm:text-xl font-extrabold leading-snug"></h3>
+            <p id="lmSubtitle" class="text-xs sm:text-sm text-indigo-200 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="closeLegalModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition flex-shrink-0" aria-label="Close legal modal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="lmBody" class="p-6 overflow-y-auto custom-scroll space-y-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></div>
+        <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">Last Updated: December 2026</span>
+          <button type="button" onclick="closeLegalModal()" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BACK TO TOP BUTTON ==================== -->
+  <button id="backToTopBtn" type="button" class="fixed bottom-6 right-6 z-30 hidden p-3 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white shadow-lg shadow-indigo-700/30 transition hover:-translate-y-0.5" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-2xl border border-slate-700 dark:border-slate-200">
+      <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      <span id="toastMsg">Notification</span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // ---------- Data: Sectors ----------
+    const SECTORS = [
+      { id: 'SSC', label: 'SSC', icon: '🏛️' },
+      { id: 'Banking', label: 'Banking', icon: '🏦' },
+      { id: 'Railways', label: 'Railways', icon: '🚆' },
+      { id: 'UPSC', label: 'UPSC', icon: '🎖️' },
+      { id: 'Defence', label: 'Defence', icon: '🛡️' },
+      { id: 'Police', label: 'Police', icon: '👮' },
+      { id: 'Teaching', label: 'Teaching', icon: '📚' },
+      { id: 'State', label: 'State Jobs', icon: '🗺️' }
+    ];
+
+    // ---------- Data: Notifications ----------
+    const NOTIFICATIONS = [
+      { id: 'job-ssc-cgl-2026', type: 'job', sector: 'SSC', title: 'SSC CGL 2026 Online Form — Group B & C Posts', org: 'Staff Selection Commission', vacancies: '14,582 Posts', qual: 'Graduate', state: 'All India', lastDate: '28 Jan 2027', badge: 'NEW', age: '18 – 32 Years (Relaxation as per rules)', fee: 'Gen/OBC/EWS: ₹100 | SC/ST/Women: ₹0', eligibility: 'Bachelor’s Degree in any discipline from a recognized University in India.', selection: ['Tier-I CBT', 'Tier-II CBT', 'Document Verification'] },
+      { id: 'job-rrb-ntpc-2026', type: 'job', sector: 'Railways', title: 'RRB NTPC Graduate & UG Recruitment 2026', org: 'Railway Recruitment Board', vacancies: '11,558 Posts', qual: '12th Pass', state: 'All India', lastDate: '05 Jan 2027', badge: 'Closing Soon', age: '18 – 36 Years', fee: 'Gen/OBC: ₹500 | SC/ST/Female: ₹250 (Refundable)', eligibility: '12th Pass for Undergraduate posts & Graduate degree for Station Master, Goods Train Manager, etc.', selection: ['CBT-1', 'CBT-2', 'Typing / CBAT', 'Medical'] },
+      { id: 'job-ibps-po-2026', type: 'job', sector: 'Banking', title: 'IBPS PO / MT XVI Recruitment 2026', org: 'Institute of Banking Personnel Selection', vacancies: '4,455 Posts', qual: 'Graduate', state: 'All India', lastDate: '20 Jan 2027', badge: 'NEW', age: '20 – 30 Years', fee: 'Gen/OBC/EWS: ₹850 | SC/ST/PwBD: ₹175', eligibility: 'Graduation in any stream with computer literacy and proficiency in official language.', selection: ['Prelims Exam', 'Mains Exam', 'Personal Interview'] },
+      { id: 'job-bihar-police-2026', type: 'job', sector: 'Police', title: 'Bihar Police Constable & SI Recruitment 2026', org: 'CSBC Bihar Police', vacancies: '19,838 Posts', qual: '12th Pass', state: 'Bihar', lastDate: '02 Jan 2027', badge: 'Closing Soon', age: '18 – 25 Years', fee: 'Gen/BC/EBC: ₹675 | SC/ST/Female: ₹180', eligibility: '10+2 Intermediate for Constable; Graduation for Sub Inspector (SI).', selection: ['Written Exam', 'PET / PST', 'Medical Test'] },
+      { id: 'job-upsc-nda-2026', type: 'job', sector: 'Defence', title: 'UPSC NDA & NA (I) 2027 Online Form', org: 'Union Public Service Commission', vacancies: '406 Posts', qual: '12th Pass', state: 'All India', lastDate: '15 Jan 2027', badge: 'NEW', age: '16.5 – 19.5 Years', fee: 'Gen/OBC: ₹100 | SC/ST/Female: ₹0', eligibility: '10+2 passed or appearing for Army Wing; Physics & Maths required for Air Force & Navy.', selection: ['Written Exam', 'SSB Interview', 'Medical'] },
+      { id: 'job-up-tet-2026', type: 'job', sector: 'Teaching', title: 'UP Assistant Teacher (Super TET) 2026', org: 'UP Basic Education Board', vacancies: '12,000 Posts', qual: 'Post Graduate', state: 'Uttar Pradesh', lastDate: '30 Jan 2027', badge: 'NEW', age: '21 – 40 Years', fee: 'Gen/OBC: ₹600 | SC/ST: ₹400', eligibility: 'Graduation / PG with D.El.Ed / B.Ed and qualified CTET or UPTET.', selection: ['Written Exam', 'Academic Merit', 'DV'] },
+      { id: 'job-ssc-mts-2026', type: 'job', sector: 'SSC', title: 'SSC MTS & Havaldar (CBIC & CBN) 2026', org: 'Staff Selection Commission', vacancies: '9,583 Posts', qual: '10th Pass', state: 'All India', lastDate: '10 Jan 2027', badge: 'Closing Soon', age: '18 – 27 Years', fee: 'Gen/OBC: ₹100 | SC/ST/Female: ₹0', eligibility: 'Matriculation (10th Class) passed from a recognized board.', selection: ['CBE Exam', 'PET/PST (Havaldar)', 'DV'] },
+      { id: 'job-dsssb-clerk-2026', type: 'job', sector: 'State', title: 'DSSSB LDC, Junior Assistant & Stenographer', org: 'Delhi Subordinate Services Selection Board', vacancies: '2,354 Posts', qual: '12th Pass', state: 'Delhi', lastDate: '25 Jan 2027', badge: 'NEW', age: '18 – 27 Years', fee: 'Gen/OBC: ₹100 | SC/ST/Female: ₹0', eligibility: '12th Pass with typing speed of 35 WPM in English or 30 WPM in Hindi.', selection: ['Tier-I CBT', 'Skill / Typing Test', 'DV'] },
+      { id: 'admit-ssc-gd-2026', type: 'admit', sector: 'Defence', title: 'SSC GD Constable 2026 Admit Card Released', org: 'Staff Selection Commission', vacancies: 'Hall Ticket', qual: '10th Pass', state: 'All India', lastDate: 'Available Now', badge: 'NEW', age: '18 – 23 Years', fee: 'Free Download', eligibility: 'Candidates who successfully submitted the SSC GD application form can download their admit card.', selection: ['CBT Exam', 'PET/PST', 'Medical Exam'] },
+      { id: 'admit-ibps-clerk-2026', type: 'admit', sector: 'Banking', title: 'IBPS Clerk Mains Call Letter 2026', org: 'IBPS', vacancies: 'Mains Exam', qual: 'Graduate', state: 'All India', lastDate: 'Download Now', badge: 'NEW', age: '20 – 28 Years', fee: 'Free Download', eligibility: 'Prelims qualified candidates can download their Mains call letter using Registration Number.', selection: ['Mains CBT', 'Language Proficiency Test'] },
+      { id: 'admit-rpsc-ras-2026', type: 'admit', sector: 'State', title: 'RPSC RAS Prelims Exam City & Admit Card', org: 'Rajasthan Public Service Commission', vacancies: 'Prelims', qual: 'Graduate', state: 'Rajasthan', lastDate: 'Live Now', badge: 'Closing Soon', age: '21 – 40 Years', fee: 'Free Download', eligibility: 'Registered candidates can check exam district and download the admit card via SSO portal.', selection: ['Prelims', 'Mains', 'Interview'] },
+      { id: 'admit-rrb-alp-2026', type: 'admit', sector: 'Railways', title: 'RRB ALP CBT-2 Admit Card 2026', org: 'Railway Recruitment Board', vacancies: 'CBT-2', qual: '10th Pass', state: 'All India', lastDate: 'Available Now', badge: 'NEW', age: '18 – 33 Years', fee: 'Free Download', eligibility: 'CBT-1 shortlisted candidates can download e-call letter 4 days prior to exam.', selection: ['CBT-2', 'CBAT', 'Medical'] },
+      { id: 'res-upsc-cse-2026', type: 'result', sector: 'UPSC', title: 'UPSC Civil Services (IAS) Final Result 2026', org: 'Union Public Service Commission', vacancies: 'Final Merit', qual: 'Graduate', state: 'All India', lastDate: 'Declared', badge: 'NEW', age: '21 – 32 Years', fee: 'Check PDF', eligibility: 'Final recommended candidates list and category-wise cutoff marks published.', selection: ['Prelims', 'Mains', 'Personality Test'] },
+      { id: 'res-bpsc-71-2026', type: 'result', sector: 'State', title: 'BPSC 71st CCE Prelims Result & Cutoff', org: 'Bihar Public Service Commission', vacancies: 'Prelims Result', qual: 'Graduate', state: 'Bihar', lastDate: 'Declared', badge: 'NEW', age: '20 – 37 Years', fee: 'Check PDF', eligibility: 'Roll numbers of candidates qualified for the Mains written examination.', selection: ['Prelims', 'Mains', 'Interview'] },
+      { id: 'res-sbi-po-2026', type: 'result', sector: 'Banking', title: 'SBI PO Prelims Scorecard & Cutoff 2026', org: 'State Bank of India', vacancies: 'Scorecard', qual: 'Graduate', state: 'All India', lastDate: 'Declared', badge: 'NEW', age: '21 – 30 Years', fee: 'Login to View', eligibility: 'Check section-wise marks and Mains qualification status.', selection: ['Prelims', 'Mains', 'Group Exercise & Interview'] },
+      { id: 'res-ssc-chsl-2026', type: 'result', sector: 'SSC', title: 'SSC CHSL Tier-I Final Result & Merit List', org: 'Staff Selection Commission', vacancies: 'Merit List', qual: '12th Pass', state: 'All India', lastDate: 'Declared', badge: 'NEW', age: '18 – 27 Years', fee: 'Check PDF', eligibility: 'List-I & List-II PDF available with category-wise cutoff marks.', selection: ['Tier-I', 'Tier-II', 'Skill Test'] },
+      { id: 'ans-ssc-cgl-2026', type: 'answer', sector: 'SSC', title: 'SSC CGL Tier-I Provisional Answer Key 2026', org: 'Staff Selection Commission', vacancies: 'Response Sheet', qual: 'Graduate', state: 'All India', lastDate: 'Objection: 24 Dec', badge: 'Closing Soon', age: '18 – 32 Years', fee: '₹100 per challenge', eligibility: 'All candidates who appeared in Tier-I CBT can log in and challenge tentative keys.', selection: ['Answer Key', 'Final Key', 'Tier-I Result'] },
+      { id: 'ans-rrb-groupd-2026', type: 'answer', sector: 'Railways', title: 'RRB Group D CBT Final Answer Key 2026', org: 'Railway Recruitment Board', vacancies: 'Final Key', qual: '10th Pass', state: 'All India', lastDate: 'Available Now', badge: 'NEW', age: '18 – 33 Years', fee: 'Free Download', eligibility: 'Download final normalized key and question paper PDF using registration ID.', selection: ['Final Key', 'PET', 'DV'] },
+      { id: 'syl-upsc-cse-2027', type: 'syllabus', sector: 'UPSC', title: 'UPSC Civil Services (IAS) 2027 Detailed Syllabus', org: 'Union Public Service Commission', vacancies: 'Prelims + Mains', qual: 'Graduate', state: 'All India', lastDate: 'Updated 2026', badge: 'NEW', age: '21 – 32 Years', fee: 'Free PDF', eligibility: 'Complete subject-wise GS Paper I–IV, CSAT, and optional subjects syllabus breakdown.', selection: ['Prelims', 'Mains', 'Interview'] },
+      { id: 'syl-ssc-gd-2027', type: 'syllabus', sector: 'Defence', title: 'SSC GD Constable Exam Pattern & Syllabus 2027', org: 'Staff Selection Commission', vacancies: '80 Qs / 160 Marks', qual: '10th Pass', state: 'All India', lastDate: 'Updated 2026', badge: 'NEW', age: '18 – 23 Years', fee: 'Free PDF', eligibility: 'Topic-wise weightage for General Intelligence, GK, Elementary Maths, and English/Hindi.', selection: ['CBT Exam', 'PET/PST', 'Medical'] },
+      { id: 'adm-nta-neet-2027', type: 'admission', sector: 'State', title: 'NTA NEET UG 2027 Information Bulletin & Form', org: 'National Testing Agency', vacancies: 'MBBS / BDS', qual: '12th Pass', state: 'All India', lastDate: '07 Mar 2027', badge: 'NEW', age: 'Min 17 Years', fee: 'Gen: ₹1700 | OBC/EWS: ₹1600 | SC/ST: ₹1000', eligibility: '10+2 with Physics, Chemistry, Biology/Biotechnology and English.', selection: ['Pen & Paper Exam', 'All India Counselling'] },
+      { id: 'adm-cuet-ug-2027', type: 'admission', sector: 'Teaching', title: 'CUET UG 2027 Central University Admissions', org: 'National Testing Agency', vacancies: '250+ Universities', qual: '12th Pass', state: 'All India', lastDate: '20 Mar 2027', badge: 'NEW', age: 'No Age Limit', fee: 'Up to 3 subjects: ₹1000 (Gen)', eligibility: 'Students appearing in or passed Class 12th board exams from any recognized board.', selection: ['CBT Domain Test', 'University Merit'] }
+    ];
+
+    // ---------- Data: Exam Calendar ----------
+    const EXAM_CALENDAR = [
+      { exam: 'SSC GD Constable CBT', sector: 'SSC', date: '04 Feb – 25 Feb 2027', stage: 'Tier-I CBT', status: 'Confirmed' },
+      { exam: 'RRB NTPC (Graduate) CBT-1', sector: 'Railways', date: '18 Jan – 02 Feb 2027', stage: 'CBT-1', status: 'Admit Card Soon' },
+      { exam: 'IBPS PO Mains Exam', sector: 'Banking', date: '30 Jan 2027', stage: 'Mains CBT', status: 'Confirmed' },
+      { exam: 'UPSC NDA & NA (I) Written', sector: 'Defence', date: '18 Apr 2027', stage: 'Written', status: 'Form Live' },
+      { exam: 'UPSC Civil Services Prelims', sector: 'UPSC', date: '23 May 2027', stage: 'Prelims GS', status: 'Scheduled' },
+      { exam: 'SBI Clerk Prelims 2027', sector: 'Banking', date: '22 Feb – 01 Mar 2027', stage: 'Prelims', status: 'Tentative' },
+      { exam: 'SSC CGL Tier-II Exam', sector: 'SSC', date: '15 Mar 2027', stage: 'Tier-II CBT', status: 'Scheduled' },
+      { exam: 'RRB ALP CBT-2 Exam', sector: 'Railways', date: '12 Jan 2027', stage: 'CBT-2', status: 'Admit Card Out' }
+    ];
+
+    // ---------- Data: Quiz Bank ----------
+    const QUIZ_BANK = [
+      { cat: 'GK & Polity', q: 'Which Article of the Indian Constitution deals with the abolition of Untouchability?', opts: ['Article 15', 'Article 16', 'Article 17', 'Article 18'], ans: 2, exp: 'Article 17 abolishes untouchability and forbids its practice in any form.' },
+      { cat: 'GK & Polity', q: 'Who is known as the Father of the Indian Constitution?', opts: ['Mahatma Gandhi', 'Dr. B.R. Ambedkar', 'Dr. Rajendra Prasad', 'Jawaharlal Nehru'], ans: 1, exp: 'Dr. B.R. Ambedkar was the Chairman of the Drafting Committee of the Constituent Assembly.' },
+      { cat: 'GK & Polity', q: 'The Headquarters of the Reserve Bank of India (RBI) is located in:', opts: ['New Delhi', 'Mumbai', 'Kolkata', 'Chennai'], ans: 1, exp: 'RBI was permanently moved from Kolkata to Mumbai in 1937.' },
+      { cat: 'GK & Polity', q: 'Which river is known as the "Dakshin Ganga" (Ganga of the South)?', opts: ['Krishna', 'Kaveri', 'Godavari', 'Narmada'], ans: 2, exp: 'Godavari is the largest peninsular river in India and is called Dakshin Ganga.' },
+      { cat: 'Reasoning', q: 'Find the next number in the series: 3, 6, 12, 24, 48, ?', opts: ['72', '84', '96', '108'], ans: 2, exp: 'Each term is multiplied by 2: 48 × 2 = 96.' },
+      { cat: 'Reasoning', q: 'If CAT is coded as 24, what is the code for DOG? (A=1, B=2...)', opts: ['24', '26', '28', '30'], ans: 1, exp: 'D(4) + O(15) + G(7) = 26.' },
+      { cat: 'Reasoning', q: 'Find the odd one out: 16, 25, 36, 48, 64.', opts: ['16', '25', '48', '64'], ans: 2, exp: 'All except 48 are perfect squares (4², 5², 6², 8²).' },
+      { cat: 'Quant', q: 'What is 25% of 400 + 15% of 200?', opts: ['120', '130', '140', '150'], ans: 1, exp: '25% of 400 = 100, and 15% of 200 = 30. Total = 100 + 30 = 130.' },
+      { cat: 'Quant', q: 'A train travels 180 km in 3 hours. What is its speed in m/s?', opts: ['15 m/s', '16.67 m/s', '18 m/s', '20 m/s'], ans: 1, exp: 'Speed = 180/3 = 60 km/h. Convert to m/s: 60 × (5/18) = 16.67 m/s.' },
+      { cat: 'Quant', q: 'The average of the first 5 natural numbers is:', opts: ['2', '2.5', '3', '3.5'], ans: 2, exp: '(1 + 2 + 3 + 4 + 5) / 5 = 15 / 5 = 3.' }
+    ];
+
+    // ---------- Data: Previous Year Question Papers ----------
+    const PYQ_PAPERS = [
+      { id: 'pyq-ssc-cgl-2026', title: 'SSC CGL Tier-I Official Question Paper', category: 'SSC', year: '2026', shift: 'Tier-I • Shift 1 (All Sets)', questions: '100 Qs', marks: '200 Marks', duration: '60 Mins', size: '2.4 MB', pattern: 'Reasoning (25 Qs), General Awareness (25 Qs), Quantitative Aptitude (25 Qs), English (25 Qs). +2 marks for correct, -0.50 negative marking.', samples: [{ q: 'If x + 1/x = 5, find the value of x³ + 1/x³.', opts: ['110', '115', '120', '125'], ans: 'A) 110' }, { q: 'Which Article of the Indian Constitution provides for the Election Commission?', opts: ['Article 320', 'Article 324', 'Article 315', 'Article 330'], ans: 'B) Article 324' }] },
+      { id: 'pyq-rrb-ntpc-2025', title: 'RRB NTPC CBT-1 Memory Based Paper', category: 'Railways', year: '2025', shift: 'CBT-1 • Shift 2 (Solved)', questions: '100 Qs', marks: '100 Marks', duration: '90 Mins', size: '2.1 MB', pattern: 'Mathematics (30 Qs), General Intelligence & Reasoning (30 Qs), General Awareness (40 Qs). 1/3rd negative marking.', samples: [{ q: 'What is the SI unit of electrical resistance?', opts: ['Volt', 'Ampere', 'Ohm', 'Watt'], ans: 'C) Ohm' }, { q: 'Where is the headquarters of East Central Railway located?', opts: ['Patna', 'Hajipur', 'Kolkata', 'Mughalsarai'], ans: 'B) Hajipur' }] },
+      { id: 'pyq-ibps-po-2025', title: 'IBPS PO Prelims Solved Paper', category: 'Banking', year: '2025', shift: 'Prelims • Shift 1', questions: '100 Qs', marks: '100 Marks', duration: '60 Mins', size: '1.9 MB', pattern: 'English (30 Qs), Quantitative Aptitude (35 Qs), Reasoning Ability (35 Qs). 20 minutes sectional timing.', samples: [{ q: 'Find the missing number: 12, 25, 51, 103, ?', opts: ['205', '207', '209', '211'], ans: 'B) 207' }, { q: 'Which bank is known as the Banker’s Bank in India?', opts: ['SBI', 'PNB', 'RBI', 'NABARD'], ans: 'C) RBI' }] },
+      { id: 'pyq-upsc-pre-2025', title: 'UPSC CSE Prelims GS Paper-I', category: 'UPSC', year: '2025', shift: 'GS Paper-I • Set B', questions: '100 Qs', marks: '200 Marks', duration: '120 Mins', size: '4.1 MB', pattern: 'Polity, History, Geography, Economy, Environment & Science. +2 for correct answer, -0.66 negative marking.', samples: [{ q: 'Which Schedule of the Indian Constitution covers the Anti-Defection Law?', opts: ['8th Schedule', '9th Schedule', '10th Schedule', '11th Schedule'], ans: 'C) 10th Schedule' }, { q: 'The Montreux Record is associated with which convention?', opts: ['Basel', 'Ramsar', 'Stockholm', 'Bonn'], ans: 'B) Ramsar' }] },
+      { id: 'pyq-nda-2024', title: 'UPSC NDA & NA (II) Maths & GAT', category: 'Defence', year: '2024', shift: 'Paper-I & II Combined', questions: '270 Qs', marks: '900 Marks', duration: '300 Mins', size: '3.6 MB', pattern: 'Mathematics (300 marks, 120 Qs) + General Ability Test (600 marks, 150 Qs). 1/3rd negative marking.', samples: [{ q: 'What is the derivative of sin(x²) with respect to x?', opts: ['cos(x²)', '2x cos(x²)', '2 cos(x²)', '-2x cos(x²)'], ans: 'B) 2x cos(x²)' }, { q: 'Which gas is primarily responsible for the greenhouse effect?', opts: ['Nitrogen', 'Oxygen', 'Carbon Dioxide', 'Argon'], ans: 'C) Carbon Dioxide' }] },
+      { id: 'pyq-bihar-police-2024', title: 'Bihar Police Constable Solved Paper', category: 'State', year: '2024', shift: 'Morning Shift • Set C', questions: '100 Qs', marks: '100 Marks', duration: '120 Mins', size: '2.3 MB', pattern: 'Hindi, English, Maths, Social Science, Science, GK & Current Affairs (10+2 level). No negative marking.', samples: [{ q: 'Where was the First Buddhist Council held?', opts: ['Vaishali', 'Rajgriha', 'Pataliputra', 'Kundalvana'], ans: 'B) Rajgriha' }, { q: 'Which river is known as the "Sorrow of Bihar"?', opts: ['Gandak', 'Son', 'Kosi', 'Ghaghara'], ans: 'C) Kosi' }] },
+      { id: 'pyq-ssc-chsl-2024', title: 'SSC CHSL Tier-I Question Paper', category: 'SSC', year: '2024', shift: 'Tier-I • Shift 2', questions: '100 Qs', marks: '200 Marks', duration: '60 Mins', size: '1.8 MB', pattern: 'English, Reasoning, Quant, and General Awareness. +2 marks for correct, -0.50 negative marking.', samples: [{ q: 'Who was the first Indian woman to win an Olympic medal?', opts: ['Saina Nehwal', 'Karnam Malleswari', 'Mary Kom', 'P.V. Sindhu'], ans: 'B) Karnam Malleswari' }, { q: 'Find the odd one out: 27, 64, 125, 144.', opts: ['27', '64', '125', '144'], ans: 'D) 144' }] },
+      { id: 'pyq-sbi-clerk-2023', title: 'SBI Clerk Prelims Paper with Key', category: 'Banking', year: '2023', shift: 'Prelims • Shift 3', questions: '100 Qs', marks: '100 Marks', duration: '60 Mins', size: '1.7 MB', pattern: 'English (30 Qs), Numerical Ability (35 Qs), Reasoning Ability (35 Qs). -0.25 negative marking.', samples: [{ q: 'Simplify: 45% of 200 + 25% of 160 = ?', opts: ['120', '130', '135', '140'], ans: 'B) 130' }, { q: 'What is the full form of IFSC in banking?', opts: ['Indian Financial System Code', 'International Fund System Code', 'Indian Fiscal Service Code', 'None'], ans: 'A) Indian Financial System Code' }] }
+    ];
+
+    // ---------- App State ----------
+    const STORAGE_KEY_SAVED = 'sarkariPulse_v2_saved';
+    const STORAGE_KEY_APPLIED = 'sarkariPulse_v2_applied';
+    const STORAGE_KEY_THEME = 'sarkariPulse_v2_theme';
+    const STORAGE_KEY_LANG = 'sarkariPulse_v2_lang';
+
+    let savedIds = JSON.parse(localStorage.getItem(STORAGE_KEY_SAVED) || '[]');
+    let appliedMap = JSON.parse(localStorage.getItem(STORAGE_KEY_APPLIED) || '{}');
+    let selectedSector = 'all';
+    let viewMode = 'bento';
+    let listTypeFilter = 'all';
+    let calendarSectorFilter = 'all';
+    let pyqActiveTab = 'all';
+    let drawerTab = 'jobs';
+    let quizActiveCat = 'All Mix';
+    let currentQuizSet = [];
+    let quizAnswers = {};
+    let activeJobModalId = null;
+    let activePyqModalId = null;
+    let currentLang = localStorage.getItem(STORAGE_KEY_LANG) || 'en';
+
+    // ---------- Multi-Language Support ----------
+    const LANGUAGES = [
+      { code: 'en', name: 'English', native: 'English' },
+      { code: 'hi', name: 'Hindi', native: 'हिन्दी' },
+      { code: 'bn', name: 'Bengali', native: 'বাংলা' },
+      { code: 'mr', name: 'Marathi', native: 'मराठी' },
+      { code: 'ta', name: 'Tamil', native: 'தமிழ்' },
+      { code: 'te', name: 'Telugu', native: 'తెలుగు' },
+      { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી' },
+      { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ' },
+      { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ' },
+      { code: 'ml', name: 'Malayalam', native: 'മലയാളം' },
+      { code: 'or', name: 'Odia', native: 'ଓଡ଼ିଆ' },
+      { code: 'ur', name: 'Urdu', native: 'اردو' }
+    ];
+
+    const I18N_DICT = {
+      en: {
+        nav_jobs: 'Jobs', nav_pyq: 'PYQ', nav_pyq_full: 'Previous Papers', nav_calendar: 'Calendar', nav_quiz: 'Quiz', nav_tools: 'Tools', nav_tools_hub: 'Student Tools Hub', nav_saved: 'Saved',
+        hero_title: 'Find Your Next <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-sky-300 to-emerald-300">Government Job</span> Without the Clutter',
+        hero_subtitle: 'Fast, clean, and reliable notifications for SSC, Banking, Railways, UPSC, Defence & State exams — plus free Previous Year Papers, Daily GK Quiz & Student Tools.',
+        search_placeholder: 'Search exam, post, or board (e.g. SSC CGL, RRB)...', filter_all_qual: 'All Qualifications', filter_all_state: 'All India / States', popular_label: 'Popular:',
+        sector_heading: 'Browse by Sector', clear_filter: 'Clear filter', board_heading: 'Live Recruitment Board', calendar_heading: 'Upcoming Exam Calendar 2026–2027', quiz_heading: 'Daily Sarkari Quiz & GK Practice',
+        view_board: 'Board View', view_list: 'List View', reset_filters: 'Reset Filters', col_jobs: 'Latest Jobs', col_admit: 'Admit Cards', col_results: 'Results',
+        pyq_heading: 'Previous Year Question Papers (PYQs)', pyq_subtitle: 'Practice with real exam papers, preview exam patterns & sample solutions, and download clean printable question papers in one click.',
+        tools_heading: 'Student Tools Hub', tools_subtitle: 'Essential utilities for SSC, RRB, UPSC, Banking & State exam applications.',
+        tool_age: 'Age Limit Calculator', tool_resizer: 'Photo & Sign Resizer', tool_cgpa: 'Percentage & CGPA', tool_typing: 'Typing Speed Test',
+        alert_heading: 'Never Miss a Govt Job Last Date', alert_subtitle: 'Get instant alerts for new notifications, admit cards, results, and PYQ uploads straight to your inbox.', alert_btn: 'Subscribe Free',
+        foot_about: 'About Us', foot_contact: 'Contact Us', foot_privacy: 'Privacy Policy', foot_terms: 'Terms & Conditions', foot_disclaimer: 'Government Disclaimer'
+      },
+      hi: {
+        nav_jobs: 'नौकरियां', nav_pyq: 'PYQ', nav_pyq_full: 'पिछले साल के पेपर', nav_calendar: 'कैलेंडर', nav_quiz: 'क्विज़', nav_tools: 'टूल्स', nav_tools_hub: 'स्टूडेंट टूल्स हब', nav_saved: 'सेव्ड',
+        hero_title: 'बिना किसी झंझट के अपनी अगली <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-sky-300 to-emerald-300">सरकारी नौकरी</span> खोजें',
+        hero_subtitle: 'SSC, बैंकिंग, रेलवे, UPSC, डिफेंस और राज्य परीक्षाओं की सटीक जानकारी — साथ ही पिछले वर्षों के प्रश्न पत्र, डेली क्विज़ और स्टूडेंट टूल्स।',
+        search_placeholder: 'परीक्षा, पद या बोर्ड खोजें (जैसे SSC CGL, RRB)...', filter_all_qual: 'सभी योग्यताएं', filter_all_state: 'पूरा भारत / राज्य', popular_label: 'लोकप्रिय:',
+        sector_heading: 'सेक्टर के अनुसार चुनें', clear_filter: 'फ़िल्टर हटाएं', board_heading: 'लाइव भर्ती बोर्ड', calendar_heading: 'आगामी परीक्षा कैलेंडर 2026–2027', quiz_heading: 'डेली सरकारी क्विज़ और GK प्रैक्टिस',
+        view_board: 'बोर्ड व्यू', view_list: 'लिस्ट व्यू', reset_filters: 'फ़िल्टर रीसेट करें', col_jobs: 'ताजा नौकरियां', col_admit: 'एडमिट कार्ड', col_results: 'रिजल्ट',
+        pyq_heading: 'पिछले वर्षों के प्रश्न पत्र (PYQs)', pyq_subtitle: 'असली परीक्षा के पेपर से अभ्यास करें, एग्जाम पैटर्न व सैंपल सवाल देखें और एक क्लिक में प्रिंटेबल पेपर डाउनलोड करें।',
+        tools_heading: 'स्टूडेंट टूल्स हब', tools_subtitle: 'SSC, RRB, UPSC, बैंकिंग और राज्य परीक्षा फॉर्म भरने के लिए ज़रूरी टूल्स।',
+        tool_age: 'आयु सीमा कैलकुलेटर', tool_resizer: 'फोटो और साइन रिसाइज़र', tool_cgpa: 'प्रतिशत और CGPA', tool_typing: 'टाइपिंग स्पीड टेस्ट',
+        alert_heading: 'किसी भी सरकारी नौकरी की अंतिम तिथि न चूकें', alert_subtitle: 'नई भर्तियों, एडमिट कार्ड, रिजल्ट और PYQ अपलोड के तुरंत अलर्ट अपने ईमेल पर पाएं।', alert_btn: 'मुफ्त सब्सक्राइब करें',
+        foot_about: 'हमारे बारे में', foot_contact: 'संपर्क करें', foot_privacy: 'प्राइवेसी पॉलिसी', foot_terms: 'नियम व शर्तें', foot_disclaimer: 'सरकारी अस्वीकरण'
+      }
+    };
+
+    function renderLanguageOptions() {
+      const desktopList = document.getElementById('langOptionsList');
+      const mobileSelect = document.getElementById('mobileLangSelect');
+      if (desktopList) {
+        desktopList.innerHTML = LANGUAGES.map(l => {
+          const active = l.code === currentLang;
+          return `<button type="button" onclick="selectLanguage('${l.code}')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition ${active ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}"><span>${l.native}</span><span class="text-[10px] ${active ? 'text-indigo-600 font-bold' : 'text-slate-400'}">${active ? '✓' : l.name}</span></button>`;
+        }).join('');
+      }
+      if (mobileSelect) {
+        mobileSelect.innerHTML = LANGUAGES.map(l => `<option value="${l.code}" ${l.code === currentLang ? 'selected' : ''}>${l.native} (${l.name})</option>`).join('');
+      }
+      const found = LANGUAGES.find(l => l.code === currentLang) || LANGUAGES[0];
+      const lbl = document.getElementById('currentLangLabel');
+      if (lbl) lbl.textContent = found.native;
+    }
+
+    function toggleLangMenu(e) {
+      if (e) e.stopPropagation();
+      const dd = document.getElementById('langDropdown');
+      const btn = document.getElementById('langMenuBtn');
+      const isHidden = dd.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    function applyNativeTranslation(code) {
+      const dict = I18N_DICT[code] || I18N_DICT.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
+      });
+    }
+
+    function triggerGoogleTranslate(code) {
+      const gtSelect = document.querySelector('#google_translate_element select.goog-te-combo');
+      if (code === 'en' || code === 'hi') {
+        document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        if (gtSelect && gtSelect.value !== '') {
+          gtSelect.value = 'en';
+          gtSelect.dispatchEvent(new Event('change'));
+        }
+        return;
+      }
+      document.cookie = `googtrans=/en/${code}; path=/`;
+      if (gtSelect) {
+        gtSelect.value = code;
+        gtSelect.dispatchEvent(new Event('change'));
+      }
+    }
+
+    function selectLanguage(code, silent = false) {
+      const langObj = LANGUAGES.find(l => l.code === code) || LANGUAGES[0];
+      currentLang = langObj.code;
+      localStorage.setItem(STORAGE_KEY_LANG, currentLang);
+      renderLanguageOptions();
+      const dd = document.getElementById('langDropdown');
+      if (dd) dd.classList.add('hidden');
+      if (currentLang === 'en' || currentLang === 'hi') {
+        applyNativeTranslation(currentLang);
+        triggerGoogleTranslate(currentLang);
+      } else {
+        applyNativeTranslation('en');
+        triggerGoogleTranslate(currentLang);
+      }
+      if (!silent) showToast(`Language changed to ${langObj.native}`, 'amber');
+    }
+
+    function googleTranslateElementInit() {
+      if (window.google && window.google.translate) {
+        new window.google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'en,hi,bn,mr,ta,te,gu,pa,kn,ml,or,ur',
+          autoDisplay: false
+        }, 'google_translate_element');
+        if (currentLang && currentLang !== 'en' && currentLang !== 'hi') {
+          setTimeout(() => triggerGoogleTranslate(currentLang), 600);
+        }
+      }
+    }
+
+    document.addEventListener('click', e => {
+      const dd = document.getElementById('langDropdown');
+      const btn = document.getElementById('langMenuBtn');
+      if (dd && btn && !dd.contains(e.target) && !btn.contains(e.target)) {
+        dd.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // ---------- Utility Helpers ----------
+    function showToast(msg, color = 'emerald') {
+      const toast = document.getElementById('toast');
+      const dot = document.getElementById('toastDot');
+      document.getElementById('toastMsg').textContent = msg;
+      dot.className = `w-2.5 h-2.5 rounded-full ${color === 'amber' ? 'bg-amber-400' : color === 'rose' ? 'bg-rose-400' : 'bg-emerald-400'}`;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function saveBookmarks() {
+      localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(savedIds));
+      document.getElementById('savedBadge').textContent = savedIds.length;
+    }
+
+    function toggleBookmark(id, e) {
+      if (e) e.stopPropagation();
+      const idx = savedIds.indexOf(id);
+      if (idx > -1) {
+        savedIds.splice(idx, 1);
+        showToast('Removed from saved bookmarks', 'rose');
+      } else {
+        savedIds.push(id);
+        showToast('Saved to bookmarks!', 'emerald');
+      }
+      saveBookmarks();
+      renderBoard();
+      renderPyq();
+      renderSavedDrawer();
+      if (activeJobModalId === id) updateJobModalBookmark(id);
+      if (activePyqModalId === id) updatePyqModalBookmark(id);
+    }
+
+    function saveApplied() {
+      localStorage.setItem(STORAGE_KEY_APPLIED, JSON.stringify(appliedMap));
+    }
+
+    function toggleApplied(id) {
+      if (appliedMap[id]) {
+        delete appliedMap[id];
+        showToast('Removed from Applied Tracker', 'rose');
+      } else {
+        appliedMap[id] = { status: 'Applied', date: new Date().toLocaleDateString('en-IN') };
+        showToast('Added to My Applied Tracker!', 'emerald');
+      }
+      saveApplied();
+      if (activeJobModalId === id) updateJobModalApplied(id);
+      renderSavedDrawer();
+    }
+
+    function updateAppliedStatus(id, newStatus) {
+      if (!appliedMap[id]) return;
+      appliedMap[id].status = newStatus;
+      saveApplied();
+      showToast(`Status updated to ${newStatus}`, 'amber');
+      renderSavedDrawer();
+    }
+
+    function shareToWhatsApp(text) {
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyShareText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Link & details copied!', 'amber');
+    }
+
+    function getBadgeHTML(badge) {
+      if (badge === 'Closing Soon') {
+        return `<span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">Closing Soon</span>`;
+      }
+      return `<span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">NEW</span>`;
+    }
+
+    // ---------- Theme ----------
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    }
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEY_THEME, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // ---------- Mobile Menu ----------
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(el => {
+      el.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+    });
+
+    // ---------- Ticker ----------
+    function renderTicker() {
+      const alerts = [
+        { id: 'job-ssc-cgl-2026', text: 'SSC CGL 2026: 14,582 Posts Online Form Live' },
+        { id: 'job-bihar-police-2026', text: 'Bihar Police 19,838 Constable & SI — Closing Soon' },
+        { id: 'admit-ssc-gd-2026', text: 'SSC GD Constable 2026 Admit Card Released' },
+        { id: 'res-upsc-cse-2026', text: 'UPSC Civil Services (IAS) Final Result Declared' },
+        { id: 'job-rrb-ntpc-2026', text: 'RRB NTPC 11,558 Posts — Apply Before 05 Jan' }
+      ];
+      document.getElementById('tickerTrack').innerHTML = [...alerts, ...alerts].map(a =>
+        `<button type="button" onclick="openJobModal('${a.id}')" class="whitespace-nowrap hover:text-amber-300 transition flex items-center gap-2"><span>${a.text}</span><span class="text-slate-600 dark:text-indigo-400">•</span></button>`
+      ).join('');
+    }
+
+    // ---------- Sector Grid ----------
+    function renderSectors() {
+      document.getElementById('sectorGrid').innerHTML = SECTORS.map(s => {
+        const active = selectedSector === s.id;
+        return `<button type="button" onclick="selectSector('${s.id}')" class="card-lift p-3.5 rounded-2xl border text-center flex flex-col items-center gap-2 ${active ? 'bg-indigo-700 border-indigo-700 text-white shadow-lg shadow-indigo-700/25' : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 text-slate-800 dark:text-slate-100'}"><span class="text-2xl leading-none">${s.icon}</span><span class="text-xs font-bold tracking-tight">${s.label}</span></button>`;
+      }).join('');
+      document.getElementById('clearSectorBtn').classList.toggle('hidden', selectedSector === 'all');
+    }
+
+    function selectSector(sectorId) {
+      selectedSector = selectedSector === sectorId ? 'all' : sectorId;
+      renderSectors();
+      renderBoard();
+      if (selectedSector !== 'all') {
+        document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`Filtered by ${selectedSector}`, 'amber');
+      }
+    }
+    document.getElementById('clearSectorBtn').addEventListener('click', () => {
+      selectedSector = 'all';
+      renderSectors();
+      renderBoard();
+    });
+
+    // ---------- Recruitment Board ----------
+    function getFilteredNotifications() {
+      const q = document.getElementById('globalSearchInput').value.trim().toLowerCase();
+      const qual = document.getElementById('qualFilter').value;
+      const state = document.getElementById('stateFilter').value;
+      return NOTIFICATIONS.filter(item => {
+        const matchSector = selectedSector === 'all' || item.sector === selectedSector;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.org.toLowerCase().includes(q) || item.sector.toLowerCase().includes(q);
+        const matchQual = qual === 'all' || item.qual === qual;
+        const matchState = state === 'all' || item.state === state;
+        return matchSector && matchQ && matchQual && matchState;
+      });
+    }
+
+    function renderMiniCard(item) {
+      const isSaved = savedIds.includes(item.id);
+      return `
+        <article onclick="openJobModal('${item.id}')" class="card-lift cursor-pointer p-3.5 rounded-xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-white dark:hover:bg-slate-800 group">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+              ${getBadgeHTML(item.badge)}
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300">${item.qual}</span>
+            </div>
+            <button type="button" onclick="toggleBookmark('${item.id}', event)" class="p-1 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-700 transition flex-shrink-0" title="${isSaved ? 'Remove bookmark' : 'Save bookmark'}">
+              <svg class="w-4 h-4 ${isSaved ? 'text-amber-500 fill-amber-500' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3a2 2 0 0 0-2 2v16l9-4.5L21 21V5a2 2 0 0 0-2-2H5z"/></svg>
+            </button>
+          </div>
+          <h4 class="font-semibold text-sm text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-indigo-400 leading-snug transition">${item.title}</h4>
+          <div class="mt-2.5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span class="truncate pr-2 font-medium">${item.vacancies}</span>
+            <span class="flex-shrink-0 font-bold ${item.badge === 'Closing Soon' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-700 dark:text-slate-300'}">${item.lastDate}</span>
+          </div>
+        </article>`;
+    }
+
+    function renderBoard() {
+      const filtered = getFilteredNotifications();
+      const jobs = filtered.filter(n => n.type === 'job');
+      const admits = filtered.filter(n => n.type === 'admit');
+      const results = filtered.filter(n => n.type === 'result');
+
+      document.getElementById('countJob').textContent = jobs.length;
+      document.getElementById('countAdmit').textContent = admits.length;
+      document.getElementById('countResult').textContent = results.length;
+      document.getElementById('boardSummary').textContent = `Showing ${filtered.length} of ${NOTIFICATIONS.length} verified notifications${selectedSector !== 'all' ? ' in ' + selectedSector : ''}`;
+
+      const empty = filtered.length === 0;
+      document.getElementById('boardEmptyState').classList.toggle('hidden', !empty);
+      document.getElementById('bentoView').classList.toggle('hidden', empty || viewMode !== 'bento');
+      document.getElementById('listView').classList.toggle('hidden', empty || viewMode !== 'list');
+
+      const colEmpty = `<p class="text-xs text-slate-400 text-center py-8">No items match filters</p>`;
+      document.getElementById('colJobs').innerHTML = jobs.length ? jobs.map(renderMiniCard).join('') : colEmpty;
+      document.getElementById('colAdmit').innerHTML = admits.length ? admits.map(renderMiniCard).join('') : colEmpty;
+      document.getElementById('colResult').innerHTML = results.length ? results.map(renderMiniCard).join('') : colEmpty;
+
+      const listItems = listTypeFilter === 'all' ? filtered : filtered.filter(n => n.type === listTypeFilter);
+      const typeMeta = {
+        job: { label: 'Job', cls: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300' },
+        admit: { label: 'Admit Card', cls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' },
+        result: { label: 'Result', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300' },
+        answer: { label: 'Answer Key', cls: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/50 dark:text-cyan-300' },
+        syllabus: { label: 'Syllabus', cls: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300' },
+        admission: { label: 'Admission', cls: 'bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-900/50 dark:text-fuchsia-300' }
+      };
+      document.getElementById('listTableBody').innerHTML = listItems.map(item => {
+        const isSaved = savedIds.includes(item.id);
+        const meta = typeMeta[item.type] || typeMeta.job;
+        return `
+          <tr onclick="openJobModal('${item.id}')" class="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <td class="px-5 py-3.5"><p class="font-semibold text-slate-900 dark:text-white leading-snug">${item.title}</p><p class="text-xs text-slate-500 dark:text-slate-400">${item.org} • ${item.vacancies}</p></td>
+            <td class="px-4 py-3.5 whitespace-nowrap"><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${meta.cls}">${meta.label}</span></td>
+            <td class="px-4 py-3.5 whitespace-nowrap text-xs font-medium text-slate-600 dark:text-slate-300">${item.qual}</td>
+            <td class="px-4 py-3.5 whitespace-nowrap text-xs font-bold ${item.badge === 'Closing Soon' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-700 dark:text-slate-200'}">${item.lastDate}</td>
+            <td class="px-5 py-3.5 whitespace-nowrap text-right">
+              <button type="button" onclick="toggleBookmark('${item.id}', event)" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition inline-flex mr-1" title="Save">
+                <svg class="w-4 h-4 ${isSaved ? 'text-amber-500 fill-amber-500' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3a2 2 0 0 0-2 2v16l9-4.5L21 21V5a2 2 0 0 0-2-2H5z"/></svg>
+              </button>
+              <span class="text-xs font-bold text-indigo-700 dark:text-indigo-400 hover:underline">View →</span>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const bentoBtn = document.getElementById('viewBentoBtn');
+      const listBtn = document.getElementById('viewListBtn');
+      const active = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition flex items-center gap-1.5';
+      const idle = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1.5';
+      bentoBtn.className = mode === 'bento' ? active : idle;
+      listBtn.className = mode === 'list' ? active : idle;
+      renderBoard();
+    }
+
+    function updateListTypePills() {
+      document.querySelectorAll('.list-type-pill').forEach(btn => {
+        const active = btn.dataset.listType === listTypeFilter;
+        btn.className = active
+          ? 'list-type-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-700 text-white transition'
+          : 'list-type-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition';
+      });
+    }
+
+    function selectQuickTab(type) {
+      listTypeFilter = type;
+      document.querySelectorAll('.quick-tab-pill').forEach(btn => {
+        const active = btn.dataset.quickTab === type;
+        btn.className = active
+          ? 'quick-tab-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-indigo-700 text-white shadow-sm transition'
+          : 'quick-tab-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition';
+      });
+      setViewMode(type === 'all' ? 'bento' : 'list');
+      updateListTypePills();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('qualFilter').value = 'all';
+      document.getElementById('stateFilter').value = 'all';
+      selectedSector = 'all';
+      listTypeFilter = 'all';
+      selectQuickTab('all');
+      renderSectors();
+      renderBoard();
+      showToast('All filters reset', 'amber');
+    }
+
+    document.getElementById('globalSearchInput').addEventListener('input', renderBoard);
+    document.getElementById('qualFilter').addEventListener('change', renderBoard);
+    document.getElementById('stateFilter').addEventListener('change', renderBoard);
+    document.getElementById('viewBentoBtn').addEventListener('click', () => setViewMode('bento'));
+    document.getElementById('viewListBtn').addEventListener('click', () => setViewMode('list'));
+    document.getElementById('resetAllBtn').addEventListener('click', resetAllFilters);
+    document.querySelectorAll('.search-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.getElementById('globalSearchInput').value = chip.dataset.chip;
+        renderBoard();
+        document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    document.querySelectorAll('.list-type-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        listTypeFilter = btn.dataset.listType;
+        updateListTypePills();
+        renderBoard();
+      });
+    });
+
+    // ---------- Exam Calendar ----------
+    const CALENDAR_SECTORS = ['all', 'SSC', 'Banking', 'Railways', 'UPSC', 'Defence'];
+    function renderExamCalendar() {
+      document.getElementById('calendarFilterPills').innerHTML = CALENDAR_SECTORS.map(sec => {
+        const active = calendarSectorFilter === sec;
+        return `<button type="button" onclick="setCalendarSector('${sec}')" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-sky-600 text-white shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-400'}">${sec === 'all' ? 'All' : sec}</button>`;
+      }).join('');
+      const rows = calendarSectorFilter === 'all' ? EXAM_CALENDAR : EXAM_CALENDAR.filter(e => e.sector === calendarSectorFilter);
+      document.getElementById('examCalendarBody').innerHTML = rows.map(row => {
+        const statusCls = row.status === 'Admit Card Out' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+          : row.status === 'Form Live' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+          : row.status === 'Admit Card Soon' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+          : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+        return `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition"><td class="px-6 py-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">${row.exam}</td><td class="px-4 py-3.5 text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">${row.sector}</td><td class="px-4 py-3.5 text-xs font-bold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">${row.date}</td><td class="px-4 py-3.5 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${row.stage}</td><td class="px-6 py-3.5 text-right whitespace-nowrap"><span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold ${statusCls}">${row.status}</span></td></tr>`;
+      }).join('');
+    }
+    function setCalendarSector(sec) {
+      calendarSectorFilter = sec;
+      renderExamCalendar();
+    }
+
+    // ---------- PYQ Section ----------
+    const PYQ_CATS = ['all', 'SSC', 'Railways', 'Banking', 'UPSC', 'Defence', 'State'];
+    function renderPyqTabs() {
+      document.getElementById('pyqTabs').innerHTML = PYQ_CATS.map(cat => {
+        const active = pyqActiveTab === cat;
+        return `<button type="button" onclick="selectPyqTab('${cat}')" class="whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold transition ${active ? 'bg-amber-400 text-slate-950 shadow-sm' : 'bg-white/10 text-white hover:bg-white/20 border border-white/15'}">${cat === 'all' ? 'All Papers' : cat}</button>`;
+      }).join('');
+    }
+    function selectPyqTab(cat) {
+      pyqActiveTab = cat;
+      renderPyqTabs();
+      renderPyq();
+    }
+    function resetPyqFilters() {
+      pyqActiveTab = 'all';
+      document.getElementById('pyqSearchInput').value = '';
+      document.getElementById('pyqYearFilter').value = 'all';
+      renderPyqTabs();
+      renderPyq();
+    }
+    function renderPyq() {
+      const q = document.getElementById('pyqSearchInput').value.trim().toLowerCase();
+      const yr = document.getElementById('pyqYearFilter').value;
+      const filtered = PYQ_PAPERS.filter(p => {
+        const matchCat = pyqActiveTab === 'all' || p.category === pyqActiveTab;
+        const matchYr = yr === 'all' || p.year === yr;
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.shift.toLowerCase().includes(q);
+        return matchCat && matchYr && matchQ;
+      });
+      document.getElementById('pyqCountSummary').textContent = `Showing ${filtered.length} of ${PYQ_PAPERS.length} question papers`;
+      document.getElementById('pyqEmptyState').classList.toggle('hidden', filtered.length > 0);
+      document.getElementById('pyqGrid').innerHTML = filtered.map(p => {
+        const isSaved = savedIds.includes(p.id);
+        return `
+          <article class="card-lift p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">${p.category}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">${p.year}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300">${p.size}</span>
+                </div>
+                <button type="button" onclick="toggleBookmark('${p.id}', event)" class="p-1 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-700 transition" title="${isSaved ? 'Remove bookmark' : 'Save paper'}">
+                  <svg class="w-4 h-4 ${isSaved ? 'text-amber-500 fill-amber-500' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3a2 2 0 0 0-2 2v16l9-4.5L21 21V5a2 2 0 0 0-2-2H5z"/></svg>
+                </button>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">${p.title}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${p.shift}</p>
+              <div class="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                <span>${p.questions}</span><span>•</span><span>${p.marks}</span><span>•</span><span>${p.duration}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-3 border-t border-slate-200/70 dark:border-slate-700/70">
+              <button type="button" onclick="openPyqModal('${p.id}')" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Preview</button>
+              <button type="button" onclick="downloadPyqPaper('${p.id}')" class="flex-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Download</button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+    document.getElementById('pyqSearchInput').addEventListener('input', renderPyq);
+    document.getElementById('pyqYearFilter').addEventListener('change', renderPyq);
+
+    function downloadPyqPaper(id) {
+      const p = PYQ_PAPERS.find(item => item.id === id);
+      if (!p) return;
+      const sampleHtml = p.samples.map((s, i) =>
+        `<div style="margin-bottom:14px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;">
+          <p style="margin:0 0 6px;font-weight:700;">Q${i + 1}. ${s.q}</p>
+          <p style="margin:0 0 6px;color:#334155;">Options: ${s.opts.map((o, idx) => `(${String.fromCharCode(65 + idx)}) ${o}`).join('   |   ')}</p>
+          <p style="margin:0;color:#047857;font-weight:600;">Answer: ${s.ans}</p>
+        </div>`
+      ).join('');
+      const doc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${p.title} (${p.year})</title></head><body style="font-family:Arial,sans-serif;max-width:780px;margin:32px auto;padding:0 20px;color:#0f172a;">
+        <h1 style="margin:0 0 4px;">${p.title} (${p.year})</h1>
+        <p style="margin:0 0 16px;color:#475569;">${p.shift} | ${p.questions} | ${p.marks} | ${p.duration}</p>
+        <div style="padding:12px;background:#f1f5f9;border-radius:8px;margin-bottom:20px;"><strong>Exam Pattern:</strong> ${p.pattern}</div>
+        <h2>Sample Questions &amp; Answer Key</h2>${sampleHtml}
+        <p style="margin-top:24px;font-size:12px;color:#64748b;">Prepared by SarkariPulse for student practice. Press Ctrl+P / Cmd+P to save as PDF.</p>
+      </body></html>`;
+      const blob = new Blob([doc], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${p.id}.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${p.title}!`, 'emerald');
+    }
+
+    // ---------- Daily Quiz ----------
+    const QUIZ_CATS = ['All Mix', 'GK & Polity', 'Reasoning', 'Quant'];
+    function renderQuizTabs() {
+      document.getElementById('quizCategoryTabs').innerHTML = QUIZ_CATS.map(cat => {
+        const active = quizActiveCat === cat;
+        return `<button type="button" onclick="selectQuizCategory('${cat}')" class="whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold transition ${active ? 'bg-amber-500 text-slate-950 shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}">${cat}</button>`;
+      }).join('');
+    }
+    function selectQuizCategory(cat) {
+      quizActiveCat = cat;
+      renderQuizTabs();
+      shuffleAndStartQuiz();
+    }
+    function shuffleAndStartQuiz() {
+      const pool = quizActiveCat === 'All Mix' ? [...QUIZ_BANK] : QUIZ_BANK.filter(q => q.cat === quizActiveCat);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      currentQuizSet = pool.slice(0, Math.min(5, pool.length));
+      quizAnswers = {};
+      document.getElementById('quizSummaryBanner').classList.add('hidden');
+      renderQuizQuestions();
+    }
+    function answerQuizQuestion(qIdx, optIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = optIdx;
+      renderQuizQuestions();
+    }
+    function renderQuizQuestions() {
+      let score = 0;
+      const answeredCount = Object.keys(quizAnswers).length;
+      currentQuizSet.forEach((item, idx) => { if (quizAnswers[idx] === item.ans) score++; });
+      document.getElementById('quizScoreText').textContent = `${score} / ${currentQuizSet.length}`;
+      document.getElementById('quizQuestionsContainer').innerHTML = currentQuizSet.map((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const isAnswered = chosen !== undefined;
+        return `
+          <div class="p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <p class="font-semibold text-sm text-slate-900 dark:text-white leading-snug">Q${qIdx + 1}. ${item.q}</p>
+              <span class="flex-shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">${item.cat}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.opts.map((opt, optIdx) => {
+                let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400';
+                if (isAnswered) {
+                  if (optIdx === item.ans) cls = 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-bold';
+                  else if (optIdx === chosen && chosen !== item.ans) cls = 'bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-800 dark:text-rose-200 font-bold';
+                  else cls = 'bg-white/60 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 text-slate-400';
+                }
+                return `<button type="button" onclick="answerQuizQuestion(${qIdx}, ${optIdx})" ${isAnswered ? 'disabled' : ''} class="text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}">(${String.fromCharCode(65 + optIdx)}) ${opt}</button>`;
+              }).join('')}
+            </div>
+            ${isAnswered ? `<p class="text-xs leading-relaxed px-3 py-2 rounded-xl ${chosen === item.ans ? 'bg-emerald-100/70 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300' : 'bg-rose-100/70 text-rose-900 dark:bg-rose-950/40 dark:text-rose-300'}"><strong>${chosen === item.ans ? 'Correct!' : 'Wrong.'}</strong> ${item.exp}</p>` : ''}
+          </div>`;
+      }).join('');
+
+      const banner = document.getElementById('quizSummaryBanner');
+      if (answeredCount === currentQuizSet.length && currentQuizSet.length > 0) {
+        banner.classList.remove('hidden');
+        document.getElementById('quizSummaryTitle').textContent = `Quiz Completed! You scored ${score} out of ${currentQuizSet.length}`;
+        document.getElementById('quizSummaryDesc').textContent = score === currentQuizSet.length ? 'Outstanding accuracy! You are exam-ready.' : score >= 3 ? 'Good job! Review the explanations above and try another set.' : 'Keep practicing daily to boost your speed and GK score.';
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // ---------- Modals & Drawer ----------
+    function updateJobModalBookmark(id) {
+      document.getElementById('jmBookmarkText').textContent = savedIds.includes(id) ? 'Saved' : 'Save';
+    }
+    function updateJobModalApplied(id) {
+      document.getElementById('jmAppliedText').textContent = appliedMap[id] ? 'Applied ✓' : 'Mark as Applied';
+    }
+    function openJobModal(id) {
+      const item = NOTIFICATIONS.find(n => n.id === id);
+      if (!item) return;
+      activeJobModalId = id;
+      const typeLabelMap = { job: 'Recruitment', admit: 'Admit Card', result: 'Result', answer: 'Answer Key', syllabus: 'Syllabus', admission: 'Admission' };
+      document.getElementById('jmType').textContent = typeLabelMap[item.type] || 'Update';
+      document.getElementById('jmSector').textContent = item.sector;
+      document.getElementById('jmTitle').textContent = item.title;
+      document.getElementById('jmOrg').textContent = item.org;
+      document.getElementById('jmVacancies').textContent = item.vacancies;
+      document.getElementById('jmLastDate').textContent = item.lastDate;
+      document.getElementById('jmQual').textContent = item.qual;
+      document.getElementById('jmState').textContent = item.state;
+      document.getElementById('jmFee').textContent = item.fee;
+      document.getElementById('jmAge').textContent = item.age;
+      document.getElementById('jmEligibility').textContent = item.eligibility;
+      document.getElementById('jmSelection').innerHTML = item.selection.map(s => `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800">${s}</span>`).join('');
+      updateJobModalBookmark(id);
+      updateJobModalApplied(id);
+      const shareText = `${item.title} (${item.org}) — ${item.vacancies} | Last Date: ${item.lastDate} | Qualification: ${item.qual}. Checked on SarkariPulse.`;
+      document.getElementById('jmBookmarkBtn').onclick = () => toggleBookmark(id);
+      document.getElementById('jmAppliedBtn').onclick = () => toggleApplied(id);
+      document.getElementById('jmShareWaBtn').onclick = () => shareToWhatsApp(shareText);
+      document.getElementById('jmCopyLinkBtn').onclick = () => copyShareText(shareText);
+      document.getElementById('jmApplyBtn').onclick = () => showToast('Opening official notification portal...', 'emerald');
+      document.getElementById('jobModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeJobModal() {
+      document.getElementById('jobModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      activeJobModalId = null;
+    }
+
+    function updatePyqModalBookmark(id) {
+      document.getElementById('pmBookmarkText').textContent = savedIds.includes(id) ? 'Saved' : 'Save Paper';
+    }
+    function openPyqModal(id) {
+      const p = PYQ_PAPERS.find(item => item.id === id);
+      if (!p) return;
+      activePyqModalId = id;
+      document.getElementById('pmCat').textContent = p.category;
+      document.getElementById('pmYear').textContent = p.year;
+      document.getElementById('pmSize').textContent = p.size;
+      document.getElementById('pmTitle').textContent = p.title;
+      document.getElementById('pmShift').textContent = p.shift;
+      document.getElementById('pmQuestions').textContent = p.questions;
+      document.getElementById('pmMarks').textContent = p.marks;
+      document.getElementById('pmDuration').textContent = p.duration;
+      document.getElementById('pmPattern').textContent = p.pattern;
+      document.getElementById('pmSamples').innerHTML = p.samples.map((s, i) => `
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+          <p class="font-semibold text-xs sm:text-sm text-slate-900 dark:text-white">Q${i + 1}. ${s.q}</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300">${s.opts.map((o, idx) => `(${String.fromCharCode(65 + idx)}) ${o}`).join('  •  ')}</p>
+          <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400">Answer: ${s.ans}</p>
+        </div>
+      `).join('');
+      updatePyqModalBookmark(id);
+      const pyqShareText = `Download ${p.title} (${p.year}) — ${p.questions}, ${p.duration} on SarkariPulse.`;
+      document.getElementById('pmBookmarkBtn').onclick = () => toggleBookmark(id);
+      document.getElementById('pmShareWaBtn').onclick = () => shareToWhatsApp(pyqShareText);
+      document.getElementById('pmCopyLinkBtn').onclick = () => copyShareText(pyqShareText);
+      document.getElementById('pmDownloadBtn').onclick = () => downloadPyqPaper(id);
+      document.getElementById('pyqModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePyqModal() {
+      document.getElementById('pyqModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      activePyqModalId = null;
+    }
+
+    function openSavedDrawer() {
+      renderSavedDrawer();
+      document.getElementById('savedDrawer').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSavedDrawer() {
+      document.getElementById('savedDrawer').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function switchDrawerTab(tab) {
+      drawerTab = tab;
+      const activeCls = 'flex-1 py-2 rounded-xl text-[11px] font-bold bg-indigo-700 text-white transition';
+      const idleCls = 'flex-1 py-2 rounded-xl text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition';
+      document.getElementById('drawerTabJobs').className = tab === 'jobs' ? activeCls : idleCls;
+      document.getElementById('drawerTabPyqs').className = tab === 'pyqs' ? activeCls : idleCls;
+      document.getElementById('drawerTabApplied').className = tab === 'applied' ? activeCls : idleCls;
+      renderSavedDrawer();
+    }
+    function renderSavedDrawer() {
+      const body = document.getElementById('savedDrawerBody');
+      if (drawerTab === 'jobs') {
+        const items = NOTIFICATIONS.filter(n => savedIds.includes(n.id));
+        body.innerHTML = items.length ? items.map(item => `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-start justify-between gap-3">
+            <div class="cursor-pointer" onclick="closeSavedDrawer(); openJobModal('${item.id}')">
+              <p class="font-semibold text-sm text-slate-900 dark:text-white leading-snug">${item.title}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.org} • ${item.lastDate}</p>
+            </div>
+            <button type="button" onclick="toggleBookmark('${item.id}', event)" class="text-xs font-bold text-rose-500 hover:underline flex-shrink-0">Remove</button>
+          </div>
+        `).join('') : `<p class="text-xs text-slate-400 text-center py-10">No saved jobs or results yet.</p>`;
+      } else if (drawerTab === 'pyqs') {
+        const items = PYQ_PAPERS.filter(p => savedIds.includes(p.id));
+        body.innerHTML = items.length ? items.map(p => `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-start justify-between gap-3">
+            <div class="cursor-pointer" onclick="closeSavedDrawer(); openPyqModal('${p.id}')">
+              <p class="font-semibold text-sm text-slate-900 dark:text-white leading-snug">${p.title}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${p.category} • ${p.year}</p>
+            </div>
+            <button type="button" onclick="toggleBookmark('${p.id}', event)" class="text-xs font-bold text-rose-500 hover:underline flex-shrink-0">Remove</button>
+          </div>
+        `).join('') : `<p class="text-xs text-slate-400 text-center py-10">No saved question papers yet.</p>`;
+      } else {
+        const appliedIds = Object.keys(appliedMap);
+        const items = NOTIFICATIONS.filter(n => appliedIds.includes(n.id));
+        body.innerHTML = items.length ? items.map(item => {
+          const entry = appliedMap[item.id];
+          return `
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="cursor-pointer" onclick="closeSavedDrawer(); openJobModal('${item.id}')">
+                  <p class="font-semibold text-sm text-slate-900 dark:text-white leading-snug">${item.title}</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Tracked on ${entry.date}</p>
+                </div>
+                <button type="button" onclick="toggleApplied('${item.id}')" class="text-[11px] font-bold text-rose-500 hover:underline flex-shrink-0">Remove</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold uppercase text-slate-400">Status:</span>
+                <select onchange="updateAppliedStatus('${item.id}', this.value)" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="Applied" ${entry.status === 'Applied' ? 'selected' : ''}>Applied</option>
+                  <option value="Admit Card Out" ${entry.status === 'Admit Card Out' ? 'selected' : ''}>Admit Card Out</option>
+                  <option value="Exam Done" ${entry.status === 'Exam Done' ? 'selected' : ''}>Exam Done</option>
+                </select>
+              </div>
+            </div>`;
+        }).join('') : `<p class="text-xs text-slate-400 text-center py-10">No applied exams tracked yet.<br/>Open any job and click <strong>Mark as Applied</strong>.</p>`;
+      }
+    }
+
+    document.getElementById('openSavedBtn').addEventListener('click', openSavedDrawer);
+    document.getElementById('savedDrawerBackdrop').addEventListener('click', closeSavedDrawer);
+    document.getElementById('jobModalBackdrop').addEventListener('click', closeJobModal);
+    document.getElementById('pyqModalBackdrop').addEventListener('click', closePyqModal);
+    document.getElementById('legalModalBackdrop').addEventListener('click', closeLegalModal);
+
+    // ---------- Legal Modal ----------
+    const LEGAL_PAGES = {
+      about: {
+        badge: 'About SarkariPulse', title: 'About Us', subtitle: 'Independent Educational & Career Information Portal',
+        html: `<div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/60"><p class="font-semibold text-slate-900 dark:text-white">Welcome to SarkariPulse</p><p class="mt-1">SarkariPulse is an independent educational portal built to help Indian students find latest government job notifications, admit cards, results, and previous year question papers in one clean place.</p></div><p>We summarize key dates, eligibility, fees, and selection processes from publicly released official recruitment notices so aspirants can save time and prepare with clarity.</p>`
+      },
+      contact: {
+        badge: 'Support & Feedback', title: 'Contact Us', subtitle: 'Questions, corrections, or PYQ requests',
+        html: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80"><p class="text-[10px] font-bold uppercase text-slate-400">Support Email</p><p class="font-semibold text-indigo-700 dark:text-indigo-400 mt-0.5 select-all">support@sarkaripulse.example</p></div><div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80"><p class="text-[10px] font-bold uppercase text-slate-400">Response Time</p><p class="font-semibold text-slate-900 dark:text-white mt-0.5">Typically within 24–48 hours</p></div></div>
+        <div id="contactSuccessBanner" class="hidden p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold">Thank you! Your message has been submitted successfully.</div>
+        <form id="legalContactForm" class="space-y-3" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Full Name *</label><input id="cfName" type="text" required placeholder="e.g. Rahul Kumar" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" /></div>
+            <div><label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email Address *</label><input id="cfEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" /></div>
+          </div>
+          <div><label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Message *</label><textarea id="cfMessage" rows="3" required placeholder="Write your query here..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea></div>
+          <p id="cfError" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400"></p>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold transition">Send Message</button>
+        </form>`
+      },
+      privacy: {
+        badge: 'Data & Cookies Policy', title: 'Privacy Policy', subtitle: 'AdSense & User Privacy Compliance',
+        html: `<p>At <strong>SarkariPulse</strong>, your privacy matters to us. Bookmarks, theme, language, and applied exam tracking are stored strictly inside your browser's <code>localStorage</code>.</p><p>We may partner with third-party advertising vendors, including <strong>Google AdSense</strong>, which use cookies (such as the DoubleClick cookie) to serve relevant ads based on your prior visits. You can manage ad personalization via <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-indigo-700 dark:text-indigo-400 font-semibold hover:underline">Google Ads Settings</a>.</p>`
+      },
+      terms: {
+        badge: 'Usage Agreement', title: 'Terms & Conditions', subtitle: 'Guidelines for using SarkariPulse',
+        html: `<p>All job notifications, exam dates, syllabus summaries, admit cards, and results published on SarkariPulse are provided for informational and educational purposes only. Users are strictly advised to verify all details from the official recruitment portal before applying.</p>`
+      },
+      disclaimer: {
+        badge: 'Important Notice', title: 'Government Disclaimer', subtitle: 'Please read carefully before applying to any post',
+        html: `<div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-300 dark:border-amber-700/70"><p class="font-display font-extrabold text-amber-900 dark:text-amber-300">NOT AN OFFICIAL GOVERNMENT WEBSITE</p><p class="mt-1.5 text-amber-900/90 dark:text-amber-100/90 font-medium">SarkariPulse is NOT affiliated with the Government of India, any State Government, or any recruitment board (SSC, UPSC, RRB, IBPS, CSBC, etc.). Always double-check official notification PDFs before submitting any form.</p></div>`
+      }
+    };
+
+    function openLegalModal(key) {
+      const page = LEGAL_PAGES[key];
+      if (!page) return;
+      document.getElementById('lmBadge').textContent = page.badge;
+      document.getElementById('lmTitle').textContent = page.title;
+      document.getElementById('lmSubtitle').textContent = page.subtitle;
+      document.getElementById('lmBody').innerHTML = page.html;
+      const form = document.getElementById('legalContactForm');
+      if (form) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const name = document.getElementById('cfName').value.trim();
+          const email = document.getElementById('cfEmail').value.trim();
+          const msg = document.getElementById('cfMessage').value.trim();
+          const err = document.getElementById('cfError');
+          if (!name || !email || !msg) {
+            err.textContent = 'Please fill in all required fields.';
+            err.classList.remove('hidden');
+            return;
+          }
+          err.classList.add('hidden');
+          document.getElementById('contactSuccessBanner').classList.remove('hidden');
+          form.reset();
+          showToast('Message sent successfully!', 'emerald');
+        });
+      }
+      document.getElementById('legalModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLegalModal() {
+      document.getElementById('legalModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // ---------- Student Tools Hub ----------
+    function switchToolTab(tab) {
+      document.querySelectorAll('.tool-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tool-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.tool-tab-btn').forEach(btn => {
+        const active = btn.dataset.toolTab === tab;
+        btn.className = active
+          ? 'tool-tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-sm transition'
+          : 'tool-tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition';
+      });
+    }
+
+    function calculateAgeEligibility() {
+      const dobVal = document.getElementById('ageDob').value;
+      const cutVal = document.getElementById('ageCutoff').value;
+      const minAge = parseInt(document.getElementById('ageMin').value, 10) || 0;
+      const maxAge = parseInt(document.getElementById('ageMax').value, 10) || 100;
+      const relax = parseInt(document.getElementById('ageCategory').value, 10) || 0;
+      const badge = document.getElementById('ageStatusBadge');
+      const reason = document.getElementById('ageReasonText');
+      const out = document.getElementById('ageResultText');
+      if (!dobVal || !cutVal) { out.textContent = 'Invalid dates'; return; }
+      const dob = new Date(dobVal + 'T00:00:00');
+      const cut = new Date(cutVal + 'T00:00:00');
+      if (dob > cut) {
+        out.textContent = 'DOB after cut-off';
+        badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700';
+        badge.textContent = 'Invalid Date';
+        reason.textContent = 'Date of birth cannot be later than the cut-off date.';
+        return;
+      }
+      let years = cut.getFullYear() - dob.getFullYear();
+      let months = cut.getMonth() - dob.getMonth();
+      let days = cut.getDate() - dob.getDate();
+      if (days < 0) { months -= 1; days += new Date(cut.getFullYear(), cut.getMonth(), 0).getDate(); }
+      if (months < 0) { years -= 1; months += 12; }
+      out.textContent = `${years} Yrs, ${months} Mos, ${days} Days`;
+      const effectiveMax = maxAge + relax;
+      const eligible = years >= minAge && (years < effectiveMax || (years === effectiveMax && months === 0 && days === 0));
+      badge.className = eligible
+        ? 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+        : 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300';
+      badge.textContent = eligible ? '✓ Eligible' : '✗ Not Eligible';
+      reason.textContent = eligible
+        ? `Within allowed range of ${minAge} to ${effectiveMax} years (including +${relax} yrs relaxation).`
+        : `Allowed age range is ${minAge} to ${effectiveMax} years (including +${relax} yrs relaxation).`;
+    }
+
+    let loadedResizerImg = null;
+    let resizedBlobUrl = null;
+    function applyResizerPreset() {
+      const val = document.getElementById('resizerPreset').value;
+      if (val === 'custom') return;
+      const [w, h, kb] = val.split(',').map(Number);
+      document.getElementById('resizerW').value = w;
+      document.getElementById('resizerH').value = h;
+      document.getElementById('resizerMaxKb').value = kb;
+    }
+    document.getElementById('resizerFile').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('resizerOrigSize').textContent = `${(file.size / 1024).toFixed(1)} KB`;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          loadedResizerImg = img;
+          const prev = document.getElementById('resizerOrigPreview');
+          prev.src = ev.target.result;
+          prev.classList.remove('hidden');
+          document.getElementById('resizerOrigEmpty').classList.add('hidden');
+          processResizedImage();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    function processResizedImage() {
+      if (!loadedResizerImg) { showToast('Please upload an image first', 'rose'); return; }
+      const w = Math.max(40, parseInt(document.getElementById('resizerW').value, 10) || 200);
+      const h = Math.max(30, parseInt(document.getElementById('resizerH').value, 10) || 230);
+      const maxKb = Math.max(5, parseInt(document.getElementById('resizerMaxKb').value, 10) || 50);
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(loadedResizerImg, 0, 0, w, h);
+      let quality = 0.92;
+      let dataUrl = canvas.toDataURL('image/jpeg', quality);
+      let sizeKb = Math.round((dataUrl.length * 3) / 4) / 1024;
+      while (sizeKb > maxKb && quality > 0.12) {
+        quality -= 0.06;
+        dataUrl = canvas.toDataURL('image/jpeg', quality);
+        sizeKb = Math.round((dataUrl.length * 3) / 4) / 1024;
+      }
+      resizedBlobUrl = dataUrl;
+      const outPrev = document.getElementById('resizerOutPreview');
+      outPrev.src = dataUrl;
+      outPrev.classList.remove('hidden');
+      document.getElementById('resizerOutEmpty').classList.add('hidden');
+      document.getElementById('resizerOutSize').textContent = `${sizeKb.toFixed(1)} KB`;
+      document.getElementById('resizerMeta').textContent = `Resized to ${w}×${h} px JPG (target ≤ ${maxKb} KB).`;
+      document.getElementById('resizerDownloadBtn').disabled = false;
+      showToast('Image resized successfully!', 'emerald');
+    }
+    function downloadResizedImage() {
+      if (!resizedBlobUrl) return;
+      const a = document.createElement('a');
+      a.href = resizedBlobUrl;
+      a.download = 'sarkaripulse-resized.jpg';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Resized JPG downloaded!', 'emerald');
+    }
+
+    let cgpaMode = 'marks';
+    function setCgpaMode(mode) {
+      cgpaMode = mode;
+      document.getElementById('cgpaMarksInputs').classList.toggle('hidden', mode !== 'marks');
+      document.getElementById('cgpaValueInput').classList.toggle('hidden', mode !== 'cgpa');
+      const active = 'px-4 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition';
+      const idle = 'px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('cgpaModeMarks').className = mode === 'marks' ? active : idle;
+      document.getElementById('cgpaModeCgpa').className = mode === 'cgpa' ? active : idle;
+      calculateScore();
+    }
+    function calculateScore() {
+      let pct = 0;
+      if (cgpaMode === 'marks') {
+        const obt = parseFloat(document.getElementById('marksObtained').value) || 0;
+        const tot = parseFloat(document.getElementById('marksTotal').value) || 1;
+        pct = tot > 0 ? (obt / tot) * 100 : 0;
+      } else {
+        pct = (parseFloat(document.getElementById('cgpaScore').value) || 0) * 9.5;
+      }
+      pct = Math.max(0, Math.min(100, pct));
+      document.getElementById('cgpaResultValue').textContent = `${pct.toFixed(2)}%`;
+      document.getElementById('cgpaResultSub').textContent = pct >= 75 ? 'First Division with Distinction' : pct >= 60 ? 'First Division' : pct >= 45 ? 'Second Division' : pct >= 33 ? 'Third Division / Pass' : 'Below Passing Marks';
+    }
+    function copyCgpaResult() {
+      copyShareText(document.getElementById('cgpaResultValue').textContent);
+    }
+
+    const TYPING_TEXT = 'The Staff Selection Commission conducts competitive examinations every year to recruit eligible candidates for various Group B and Group C posts across central government ministries and departments. Candidates must maintain both speed and accuracy during the skill test because even small typing errors can reduce the final score significantly.';
+    let typingInterval = null;
+    let typingTimeLeft = 60;
+    let typingStarted = false;
+    function startTypingTest() {
+      resetTypingTest();
+      typingStarted = true;
+      const input = document.getElementById('typingInput');
+      input.disabled = false;
+      input.focus();
+      document.getElementById('typingStartBtn').textContent = 'Running...';
+      document.getElementById('typingStartBtn').disabled = true;
+      typingInterval = setInterval(() => {
+        typingTimeLeft -= 1;
+        document.getElementById('typingTimer').textContent = `${typingTimeLeft}s`;
+        updateTypingStats();
+        if (typingTimeLeft <= 0) {
+          clearInterval(typingInterval);
+          input.disabled = true;
+          typingStarted = false;
+          document.getElementById('typingStartBtn').textContent = 'Start Test';
+          document.getElementById('typingStartBtn').disabled = false;
+          document.getElementById('typingStatusMsg').textContent = 'Test completed! Click Reset or Start Test to try again.';
+          showToast('Typing test finished!', 'emerald');
+        }
+      }, 1000);
+    }
+    function resetTypingTest() {
+      clearInterval(typingInterval);
+      typingTimeLeft = 60;
+      typingStarted = false;
+      document.getElementById('typingTimer').textContent = '60s';
+      document.getElementById('typingWpm').textContent = '0';
+      document.getElementById('typingCpm').textContent = '0';
+      document.getElementById('typingAccuracy').textContent = '100%';
+      document.getElementById('typingMistakes').textContent = '0';
+      document.getElementById('typingInput').value = '';
+      document.getElementById('typingInput').disabled = true;
+      document.getElementById('typingStartBtn').textContent = 'Start Test';
+      document.getElementById('typingStartBtn').disabled = false;
+      document.getElementById('typingStatusMsg').textContent = 'SSC CHSL / CGL target: 35 WPM in English';
+    }
+    function updateTypingStats() {
+      const typed = document.getElementById('typingInput').value;
+      const elapsedSec = Math.max(1, 60 - typingTimeLeft);
+      let mistakes = 0;
+      for (let i = 0; i < typed.length; i++) if (typed[i] !== TYPING_TEXT[i]) mistakes++;
+      document.getElementById('typingCpm').textContent = Math.round((typed.length / elapsedSec) * 60);
+      document.getElementById('typingWpm').textContent = Math.round(((typed.length / 5) / elapsedSec) * 60);
+      document.getElementById('typingAccuracy').textContent = `${typed.length ? Math.max(0, Math.round(((typed.length - mistakes) / typed.length) * 100)) : 100}%`;
+      document.getElementById('typingMistakes').textContent = mistakes;
+    }
+    document.getElementById('typingInput').addEventListener('input', () => { if (typingStarted) updateTypingStats(); });
+
+    // ---------- Exam Alert Subscription ----------
+    document.getElementById('alertSubForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('alertEmailInput');
+      const email = input.value.trim();
+      const msg = document.getElementById('alertSubMsg');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.textContent = 'Please enter a valid email address.';
+        msg.className = 'mt-3 text-xs font-semibold text-amber-200';
+        msg.classList.remove('hidden');
+        return;
+      }
+      const subs = JSON.parse(localStorage.getItem('sarkariPulse_alerts') || '[]');
+      if (!subs.includes(email)) {
+        subs.push(email);
+        localStorage.setItem('sarkariPulse_alerts', JSON.stringify(subs));
+      }
+      msg.textContent = `✓ Subscribed ${email} for instant government exam alerts!`;
+      msg.className = 'mt-3 text-xs font-semibold text-emerald-200';
+      msg.classList.remove('hidden');
+      input.value = '';
+      showToast('Subscribed to exam alerts!', 'emerald');
+    });
+
+    // ---------- Back to Top & Escape Key ----------
+    const backBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+      backBtn.classList.toggle('hidden', window.scrollY < 450);
+    });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeJobModal();
+        closePyqModal();
+        closeLegalModal();
+        closeSavedDrawer();
+      }
+    });
+
+    // ---------- Boot ----------
+    initTheme();
+    renderLanguageOptions();
+    if (currentLang !== 'en') selectLanguage(currentLang, true);
+    saveBookmarks();
+    renderTicker();
+    renderSectors();
+    renderBoard();
+    renderExamCalendar();
+    renderQuizTabs();
+    shuffleAndStartQuiz();
+    renderPyqTabs();
+    renderPyq();
+    document.getElementById('ageCutoff').value = new Date().toISOString().split('T')[0];
+    calculateAgeEligibility();
+    calculateScore();
+    document.getElementById('typingPassage').textContent = TYPING_TEXT;
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+</body>
+</html>
